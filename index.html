@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中會考社會科題庫練習｜歷史・地理・公民</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand" id="navHomeBtn" role="button" tabindex="0">
+        <span class="brand-badge">會考衝刺</span>
+        <div>
+          <h1>國中會考社會科題庫</h1>
+          <p class="subtitle">108課綱・全選擇題・歷史／地理／公民</p>
+        </div>
+      </div>
+
+      <nav class="nav-actions">
+        <button class="nav-btn active" data-view="home">首頁出題</button>
+        <button class="nav-btn" data-view="wrong">
+          錯題本 <span class="pill-count" id="wrongCountBadge">0</span>
+        </button>
+        <button class="nav-btn" data-view="stats">學習紀錄</button>
+        <button class="icon-btn" id="themeToggleBtn" title="切換深色/淺色模式" aria-label="切換主題">🌓</button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- VIEW 1: HOME / SETUP -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <div class="hero-info">
+            <h2>打造會考社會科 A++ 實力</h2>
+            <p>
+              收錄 <strong id="totalQuestionsCount">0</strong> 題精選國中會考選擇題（含歷史、地理、公民與社會），
+              每題皆附詳細解析，支援「即時練習」、「模擬會考計時」與「錯題本複習」。
+            </p>
+            <div class="subject-chips" id="bankSummaryChips">
+              <span class="chip chip-history">歷史 <strong id="countHistory">0</strong> 題</span>
+              <span class="chip chip-geo">地理 <strong id="countGeo">0</strong> 題</span>
+              <span class="chip chip-civics">公民 <strong id="countCivics">0</strong> 題</span>
+            </div>
+          </div>
+          <div class="hero-quick">
+            <button class="btn btn-primary btn-lg" id="startMockExamBtn">
+              🎯 開始模擬會考（54題 / 70分鐘）
+            </button>
+            <button class="btn btn-outline" id="startQuick10Btn">
+              ⚡ 快速 10 題綜合測驗
+            </button>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <div class="card setup-card">
+            <h3>1. 選擇練習科目</h3>
+            <div class="option-pills" id="subjectFilterGroup">
+              <button class="pill-select active" data-subject="all">全部綜合</button>
+              <button class="pill-select" data-subject="history">歷史</button>
+              <button class="pill-select" data-subject="geography">地理</button>
+              <button class="pill-select" data-subject="civics">公民</button>
+            </div>
+
+            <div class="subtopic-wrap">
+              <label for="topicSelect">細分單元（選填）</label>
+              <select id="topicSelect" class="select-input">
+                <option value="all">全部單元</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card setup-card">
+            <h3>2. 練習模式與題數</h3>
+            <div class="form-row">
+              <label>作答模式</label>
+              <div class="option-pills" id="modeFilterGroup">
+                <button class="pill-select active" data-mode="practice">即時練習（作答後立即看詳解）</button>
+                <button class="pill-select" data-mode="exam">測驗模式（交卷後統一計分）</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>題數設定</label>
+              <div class="option-pills" id="countFilterGroup">
+                <button class="pill-select" data-count="10">10 題</button>
+                <button class="pill-select active" data-count="20">20 題</button>
+                <button class="pill-select" data-count="30">30 題</button>
+                <button class="pill-select" data-count="54">54 題（會考題數）</button>
+                <button class="pill-select" data-count="all">全部題目</button>
+              </div>
+            </div>
+
+            <div class="form-row checkbox-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="shuffleQuestionsCheck" checked />
+                <span>隨機打亂題目順序</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="shuffleOptionsCheck" />
+                <span>隨機打亂選項 (A/B/C/D)</span>
+              </label>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="startCustomPracticeBtn">
+              開始練習 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: QUIZ / EXAM -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-header card">
+          <div class="quiz-meta">
+            <span class="badge" id="quizModeBadge">即時練習</span>
+            <span class="quiz-progress-text" id="quizProgressText">第 1 / 20 題</span>
+          </div>
+          <div class="quiz-controls">
+            <span class="timer-box hidden" id="examTimerBox">⏱ <strong id="examTimerDisplay">70:00</strong></span>
+            <button class="btn btn-sm btn-outline" id="flagQuestionBtn">🚩 標記此題</button>
+            <button class="btn btn-sm btn-danger-outline" id="finishQuizBtn">交卷／結束</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="question-pane card">
+            <div class="question-tags">
+              <span class="tag tag-subject" id="qSubjectTag">歷史</span>
+              <span class="tag tag-topic" id="qTopicTag">台灣史</span>
+              <span class="tag tag-level" id="qLevelTag">七上</span>
+            </div>
+
+            <div class="question-stem" id="qStemText">題目載入中...</div>
+
+            <div class="options-list" id="optionsContainer">
+              <!-- Options injected by JS -->
+            </div>
+
+            <div class="explanation-box hidden" id="explanationBox">
+              <div class="exp-header">
+                <span id="expResultBadge" class="exp-badge">答對了</span>
+                <strong>題目解析</strong>
+              </div>
+              <p id="expText"></p>
+            </div>
+
+            <div class="question-footer">
+              <button class="btn btn-outline" id="prevQuestionBtn">← 上一題</button>
+              <span class="shortcut-hint">快捷鍵：1-4 選答案，← / → 換題</span>
+              <button class="btn btn-primary" id="nextQuestionBtn">下一題 →</button>
+            </div>
+          </div>
+
+          <aside class="navigator-pane card">
+            <div class="nav-pane-header">
+              <h4>題號總覽</h4>
+              <span class="nav-legend">
+                <i class="dot dot-answered"></i>已答
+                <i class="dot dot-flagged"></i>標記
+              </span>
+            </div>
+            <div class="question-grid" id="questionNavGrid">
+              <!-- Grid buttons injected by JS -->
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULT -->
+      <section id="view-result" class="view">
+        <div class="card result-summary-card">
+          <div class="result-top">
+            <div>
+              <span class="badge">測驗完成</span>
+              <h2 id="resultTitle">本次練習成績</h2>
+              <p class="result-subtitle" id="resultSubtitle">共 20 題・耗時 03:20</p>
+            </div>
+            <div class="score-circle">
+              <div class="score-number" id="resultScorePercent">85%</div>
+              <div class="score-detail" id="resultScoreFraction">17 / 20 題</div>
+            </div>
+          </div>
+
+          <div class="cap-grade-banner hidden" id="capGradeBanner">
+            <div>
+              <span class="cap-label">模擬會考社會科等級預估</span>
+              <strong class="cap-grade" id="capGradeText">精熟 A+</strong>
+            </div>
+            <p class="cap-note" id="capGradeNote">依歷屆國中教育會考社會科答對率區間估算</p>
+          </div>
+
+          <div class="subject-breakdown" id="subjectBreakdown">
+            <!-- Breakdown cards injected by JS -->
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-primary" id="retryWrongFromResultBtn">錯題立即重練</button>
+            <button class="btn btn-outline" id="backToHomeFromResultBtn">回首頁重新出題</button>
+          </div>
+        </div>
+
+        <div class="card review-list-card">
+          <div class="review-header">
+            <h3>逐題檢討</h3>
+            <div class="option-pills" id="reviewFilterGroup">
+              <button class="pill-select active" data-review="all">全部題目</button>
+              <button class="pill-select" data-review="wrong">只看答錯</button>
+            </div>
+          </div>
+          <div id="reviewListContainer" class="review-list">
+            <!-- Review items injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: WRONG ANSWERS BANK -->
+      <section id="view-wrong" class="view">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2>我的錯題本</h2>
+              <p class="muted">自動記錄每次練習與測驗答錯的題目，複習答對後可手動移除或一鍵重練。</p>
+            </div>
+            <div class="header-btns">
+              <button class="btn btn-primary" id="practiceAllWrongBtn">重練全部錯題</button>
+              <button class="btn btn-danger-outline" id="clearAllWrongBtn">清空錯題本</button>
+            </div>
+          </div>
+
+          <div class="wrong-filter-bar">
+            <div class="option-pills" id="wrongSubjectFilter">
+              <button class="pill-select active" data-subject="all">全部</button>
+              <button class="pill-select" data-subject="history">歷史</button>
+              <button class="pill-select" data-subject="geography">地理</button>
+              <button class="pill-select" data-subject="civics">公民</button>
+            </div>
+          </div>
+
+          <div id="wrongListContainer" class="wrong-list">
+            <!-- Wrong questions injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: STATS -->
+      <section id="view-stats" class="view">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2>學習紀錄與能力分析</h2>
+              <p class="muted">追蹤各科累積作答表現，找出需要加強的單元。</p>
+            </div>
+            <button class="btn btn-danger-outline btn-sm" id="resetStatsBtn">清除紀錄</button>
+          </div>
+
+          <div class="stats-overview-grid" id="statsOverviewGrid">
+            <!-- Injected by JS -->
+          </div>
+
+          <h3 class="sub-heading">近期測驗紀錄</h3>
+          <div id="historyLogContainer" class="history-log">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Question Bank Data Files -->
+  <script src="data/history.js"></script>
+  <script src="data/geography.js"></script>
+  <script src="data/civics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
