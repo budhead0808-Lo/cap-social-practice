@@ -4,7 +4,850 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>國中會考社會科題庫練習｜歷史・地理・公民</title>
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --history: #b45309;
+  --history-soft: #fef3c7;
+  --geo: #047857;
+  --geo-soft: #d1fae5;
+  --civics: #4338ca;
+  --civics-soft: #e0e7ff;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #273449;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --success-soft: rgba(22, 163, 74, 0.16);
+  --danger-soft: rgba(220, 38, 38, 0.16);
+  --warning-soft: rgba(217, 119, 6, 0.16);
+  --history-soft: rgba(180, 83, 9, 0.25);
+  --geo-soft: rgba(4, 120, 87, 0.25);
+  --civics-soft: rgba(67, 56, 202, 0.25);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 20px 48px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brand-badge {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+}
+
+.brand h1 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nav-btn:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.pill-count {
+  display: inline-block;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+.icon-btn {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Views */
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+/* Home */
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.hero-info {
+  flex: 1 1 460px;
+}
+
+.hero-info h2 {
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+}
+
+.hero-info p {
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.subject-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.chip-history { background: var(--history-soft); color: var(--history); }
+.chip-geo { background: var(--geo-soft); color: var(--geo); }
+.chip-civics { background: var(--civics-soft); color: var(--civics); }
+
+.hero-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 260px;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.setup-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+.form-row {
+  margin-bottom: 16px;
+}
+
+.form-row > label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.subtopic-wrap {
+  margin-top: 18px;
+}
+
+.subtopic-wrap label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.select-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.option-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-select {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pill-select:hover {
+  border-color: var(--primary);
+}
+
+.pill-select.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-lg { padding: 13px 20px; font-size: 1rem; }
+.btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+.btn-block { width: 100%; margin-top: 8px; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { background: var(--surface-alt); }
+
+.btn-danger-outline {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-danger-outline:hover { background: var(--danger-soft); }
+
+/* Quiz View */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 10px;
+}
+
+.quiz-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.quiz-progress-text {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.quiz-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.timer-box {
+  background: var(--warning-soft);
+  color: var(--warning);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.quiz-layout {
+  display: grid;
+  grid-template-columns: 1fr 270px;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.question-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.tag-history { background: var(--history-soft); color: var(--history); border-color: transparent; }
+.tag-geography { background: var(--geo-soft); color: var(--geo); border-color: transparent; }
+.tag-civics { background: var(--civics-soft); color: var(--civics); border-color: transparent; }
+
+.question-stem {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.75;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.option-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  font-weight: 600;
+}
+
+.option-btn.correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--text);
+}
+
+.option-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--text);
+}
+
+.option-letter {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.option-btn.selected .option-letter {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.option-btn.correct .option-letter {
+  background: var(--success);
+  color: #fff;
+  border-color: var(--success);
+}
+.option-btn.wrong .option-letter {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+.explanation-box {
+  background: var(--surface-alt);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.exp-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.exp-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.exp-badge.ok { background: var(--success-soft); color: var(--success); }
+.exp-badge.no { background: var(--danger-soft); color: var(--danger); }
+
+.question-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.shortcut-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .shortcut-hint { display: none; }
+}
+
+/* Navigator */
+.nav-pane-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.nav-legend {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.dot-answered { background: var(--primary); }
+.dot-flagged { background: var(--warning); }
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.q-grid-btn {
+  padding: 7px 0;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.q-grid-btn.current {
+  outline: 2px solid var(--primary);
+}
+.q-grid-btn.answered {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.q-grid-btn.correct-dot {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+.q-grid-btn.wrong-dot {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.q-grid-btn.flagged {
+  box-shadow: inset 0 -3px 0 var(--warning);
+}
+
+/* Result View */
+.result-summary-card {
+  margin-bottom: 20px;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.result-subtitle {
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.score-circle {
+  text-align: center;
+  background: var(--primary-soft);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  padding: 14px 24px;
+}
+
+.score-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.score-detail {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cap-grade-banner {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cap-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.cap-grade {
+  font-size: 1.35rem;
+  color: var(--warning);
+}
+
+.cap-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.subject-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.breakdown-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.breakdown-item h4 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review-list, .wrong-list, .history-log {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.review-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--surface-alt);
+}
+
+.review-item.is-wrong {
+  border-left: 4px solid var(--danger);
+}
+
+.review-item.is-correct {
+  border-left: 4px solid var(--success);
+}
+
+.review-q {
+  font-weight: 600;
+  margin: 8px 0;
+  white-space: pre-line;
+}
+
+.review-ans-row {
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.review-exp {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+/* Wrong & Stats */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.header-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wrong-filter-bar {
+  margin-bottom: 16px;
+}
+
+.stats-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.stat-card .stat-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.sub-heading {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-muted);
+}
+
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -274,10 +1117,2336 @@
     </main>
   </div>
 
-  <!-- Question Bank Data Files -->
-  <script src="data/history.js"></script>
-  <script src="data/geography.js"></script>
-  <script src="data/civics.js"></script>
-  <script src="app.js"></script>
+  <script>
+window.QUESTION_BANK_HISTORY = [
+  {
+    id: "H001",
+    subject: "history",
+    topic: "台灣史・史前與大航海",
+    level: "七上",
+    stem: "考古學者在台灣東部發現一處史前遺址，出土了大量石棺、玉器，但尚未發現煉鐵遺跡，也無文字記載。此遺址最可能屬於下列哪個時期？",
+    options: ["舊石器時代", "新石器時代", "金屬器時代", "荷西時期"],
+    answer: 1,
+    explanation: "新石器時代的特徵為磨製石器、燒製陶器、出現農耕與定居聚落（如卑南文化的石板棺與玉器），但尚未進入煉鐵的金屬器時代。"
+  },
+  {
+    id: "H002",
+    subject: "history",
+    topic: "台灣史・史前與大航海",
+    level: "七上",
+    stem: "17世紀上半葉，荷蘭東印度公司在台灣南部建立統治據點。當時荷蘭人對台灣原住民採取的傳教與文字教學措施中，下列哪一項影響最深遠？",
+    options: ["以漢文翻譯聖經並設立私塾", "以羅馬拼音拼寫原住民語言（新港文）", "全面強制原住民學習荷蘭語", "引進阿拉伯數字取代傳統結繩記事"],
+    answer: 1,
+    explanation: "荷蘭傳教士以羅馬字母拼寫西拉雅語，稱為「新港文」（新港文書），直到清領時期仍用於契約文書（番仔契）。"
+  },
+  {
+    id: "H003",
+    subject: "history",
+    topic: "台灣史・史前與大航海",
+    level: "七上",
+    stem: "1626年西班牙人佔領台灣北部（雞籠、淡水），主要目的是為了下列何者？",
+    options: ["與台灣東部原住民合作開採金礦", "反制荷蘭人對東亞貿易的威脅並作為對中國、日本傳教的基地", "配合鄭芝龍建立東南沿海海上霸權", "尋找通往印度的新航線"],
+    answer: 1,
+    explanation: "西班牙人以菲律賓馬尼拉為基地，佔領北台灣是為了抗衡據守南台灣的荷蘭人，並作為前往中國、日本貿易與傳教的中繼站。"
+  },
+  {
+    id: "H004",
+    subject: "history",
+    topic: "台灣史・鄭氏與清領",
+    level: "七上",
+    stem: "鄭氏時期，陳永華在台灣積極推動文教建設，興建全台第一座孔廟並設立學校。此舉最主要的歷史意義為何？",
+    options: ["促使台灣原住民全面漢化", "奠定漢人儒家文化在台灣發展的基礎", "使台灣成為清朝科舉錄取率最高的地區", "取代荷蘭時期建立的貿易制度"],
+    answer: 1,
+    explanation: "陳永華在台南興建孔廟、設學校，推動儒學與科舉制度，使漢人傳統文化在台灣扎根。"
+  },
+  {
+    id: "H005",
+    subject: "history",
+    topic: "台灣史・鄭氏與清領",
+    level: "七上",
+    stem: "清領前期，清廷對台灣頒布「渡台禁令」，規定欲渡台者須申請照單，且不得攜帶家眷。此政策對當時台灣社會造成何種現象？",
+    options: ["台灣人口迅速超越福建", "男女比例嚴重失衡，出現許多「羅漢腳」", "漢人與原住民完全停止通婚", "台灣稻米產量大減，須依賴大陸進口"],
+    answer: 1,
+    explanation: "渡台禁令限制攜眷，使來台漢人多為單身青壯年男子（俗稱羅漢腳），造成男女比例失衡與社會治安問題，也促使部分漢人與平埔族通婚。"
+  },
+  {
+    id: "H006",
+    subject: "history",
+    topic: "台灣史・鄭氏與清領",
+    level: "七上",
+    stem: "清領時期，台灣中南部與北部陸續興修大型水利設施，如八堡圳、瑠公圳等。這些水利工程的興建主要與下列哪項發展有關？",
+    options: ["政府為發展水力發電而投資建設", "漢人來台拓墾增加，需要穩定水源灌溉水田", "荷蘭人遺留的灌溉系統擴建", "清廷為防範海盜入侵而開鑿護城河"],
+    answer: 1,
+    explanation: "清領時期漢人拓墾面積擴大，稻米種植需要大量水源，因此民間合資或官民合作興建八堡圳（彰化）、瑠公圳（台北）、曹公圳（高雄）等水圳。"
+  },
+  {
+    id: "H007",
+    subject: "history",
+    topic: "台灣史・鄭氏與清領",
+    level: "七上",
+    stem: "1860年代台灣開港通商後，外商紛紛來台設立洋行，台灣出口商品的結構也隨之改變。下列哪三項是開港後台灣最主要的出口商品？",
+    options: ["稻米、鹿皮、蔗糖", "茶葉、蔗糖、樟腦", "茶葉、煤礦、木材", "樟腦、稻米、鐵器"],
+    answer: 1,
+    explanation: "開港通商後，台灣出口以「茶葉、蔗糖、樟腦」為大宗（合稱台灣三寶），其中茶葉與樟腦主要產於中北部山區，帶動北部經濟地位上升。"
+  },
+  {
+    id: "H008",
+    subject: "history",
+    topic: "台灣史・鄭氏與清領",
+    level: "七上",
+    stem: "1874年「牡丹社事件」後，清廷對台灣的治台政策發生重大轉變，改採「開山撫番」並增設行政區劃。促成清廷態度轉變的主因為何？",
+    options: ["發現台灣蘊藏豐富石油", "感受到日本等列強對台灣海防安全的威脅", "台灣民間爆發大規模反清起義", "英國要求清廷開放台灣全島通商"],
+    answer: 1,
+    explanation: "牡丹社事件中日本出兵台灣，使清廷驚覺台灣戰略地位重要，遂派沈葆楨來台加強海防、廢除渡台禁令並推動開山撫番。"
+  },
+  {
+    id: "H009",
+    subject: "history",
+    topic: "台灣史・鄭氏與清領",
+    level: "七上",
+    stem: "劉銘傳擔任首任台灣巡撫期間，推動了許多現代化建設。下列哪一項不屬於劉銘傳時期的建設？",
+    options: ["興建基隆至新竹的鐵路", "架設電報線並開辦新式郵政", "興建縱貫全島的西部鐵路與嘉南大圳", "在台北城內裝設電燈與開辦西學堂"],
+    answer: 2,
+    explanation: "西部縱貫鐵路全線通車與嘉南大圳的興建皆完成於「日治時期」，劉銘傳時期僅完成基隆至新竹段鐵路。"
+  },
+  {
+    id: "H010",
+    subject: "history",
+    topic: "台灣史・日治時期",
+    level: "七下",
+    stem: "1895年《馬關條約》簽訂後，台灣紳民成立「台灣民主國」以抗拒日本接收。台灣民主國採取的策略主要為何？",
+    options: ["宣布永久脫離中國獨立並向美國求援", "名義上獨立但仍尊奉清廷年號，企圖藉此爭取國際列強干涉", "與日本簽訂自治條約換取經濟自主", "全面撤退至山地與原住民長期游擊戰"],
+    answer: 1,
+    explanation: "台灣民主國以「永清」為年號，藍地黃虎旗為國旗，表面宣布自主以利外國干預，實質上仍盼清廷支援。"
+  },
+  {
+    id: "H011",
+    subject: "history",
+    topic: "台灣史・日治時期",
+    level: "七下",
+    stem: "日治時期，總督府在台灣實施「保甲制度」，並結合警察與壯丁團維持地方治安。關於保甲制度的敘述，下列何者正確？",
+    options: ["是日本從歐洲引進的新式民主地方自治制度", "沿用清代地方組織並加以強化，具有連坐責任以協助警察控管社會", "僅實施於山地原住民部落，平地漢人不適用", "主要目的在於推廣日語與神道教"],
+    answer: 1,
+    explanation: "後藤新平利用台灣既有的保甲制度，規定十戶為一甲、十甲為一保，採連坐法並配合警察系統深入基層控管。"
+  },
+  {
+    id: "H012",
+    subject: "history",
+    topic: "台灣史・日治時期",
+    level: "七下",
+    stem: "1920年代，林獻堂與蔣渭水等人發起「台灣議會設置請願運動」，並成立「台灣文化協會」。他們推動這些運動的主要方式為何？",
+    options: ["發動武裝暴動推翻台灣總督府", "透過合法、非暴力的請願、演講與辦報爭取自治與民權", "向清朝政府請求派兵收復台灣", "發起全面罷工與抵制日貨"],
+    answer: 1,
+    explanation: "1920年代起，台灣知識分子受到世界民族自決思潮與日本大正民主影響，改採非暴力、體制內的政治與社會文化運動爭取權益。"
+  },
+  {
+    id: "H013",
+    subject: "history",
+    topic: "台灣史・日治時期",
+    level: "七下",
+    stem: "日治後期（1937年以後），台灣總督府推行「皇民化運動」，其主要背景與目的為何？",
+    options: ["為慶祝日本在日俄戰爭中獲勝", "配合中日戰爭爆發與太平洋戰爭，使台灣人效忠日本天皇並動員人力物力", "回應台灣議會設置請願運動的訴求", "為了降低台灣稻米與蔗糖的產量"],
+    answer: 1,
+    explanation: "1937年中日戰爭全面爆發後，日本為動員台灣資源與人力（如志願兵、軍夫），推行皇民化運動，包含說國語（日語）、改日本姓氏、參拜神社等。"
+  },
+  {
+    id: "H014",
+    subject: "history",
+    topic: "台灣史・戰後台灣",
+    level: "七下",
+    stem: "1947年「二二八事件」爆發的近因是緝菸衝突，但背後存在深層的政治與社會矛盾。下列何者最符合當時台灣社會的不滿原因？",
+    options: ["政府過度開放地方自治導致治安敗壞", "戰後經濟蕭條、物價飛漲，且部分官員貪污腐敗與族群文化隔閡", "美國軍隊進駐台灣引發反美浪潮", "台灣糖業與茶業出口價格過高引發通縮"],
+    answer: 1,
+    explanation: "戰後初期陳儀政府接收台灣，因糧食短缺、通貨膨脹、官員貪腐及省籍文化隔閡，民怨長期累積，最終因緝菸事件引爆全台衝突。"
+  },
+  {
+    id: "H015",
+    subject: "history",
+    topic: "台灣史・戰後台灣",
+    level: "七下",
+    stem: "1950年代，中華民國政府在台灣推動「三七五減租」、「公地放領」與「耕者有其田」等土地改革。這些政策對台灣經濟發展產生何種重要影響？",
+    options: ["使地主全面破產並造成糧食產量銳減", "提高農民生產意願，並將地主資金轉導向工商業投資", "使台灣立即成為重工業大國", "導致台灣農業完全機械化並停止出口農產品"],
+    answer: 1,
+    explanation: "土地改革讓佃農獲得土地，提高農業生產力；地主獲得的四大公司股票也將部分資金引導至工商業，為1960年代工業起飛奠定基礎。"
+  },
+  {
+    id: "H016",
+    subject: "history",
+    topic: "台灣史・戰後台灣",
+    level: "七下",
+    stem: "1970年代，中華民國在外交上接連遭遇退出聯合國、台美斷交等衝擊，同時國內推動「十大建設」。當時政府推動十大建設的主要經濟考量為何？",
+    options: ["為了取代美國成為世界第一大經濟體", "因應石油危機與經濟轉型需求，改善基礎設施並發展重工業", "配合中國大陸推動的改革開放政策", "為了減少台灣與東南亞國家的貿易往來"],
+    answer: 1,
+    explanation: "1970年代逢第一次石油危機，政府推動十大建設（如高速公路、鐵路電氣化、中鋼、中船、石化工業），以擴大內需並促進台灣從輕工業轉向重化工業。"
+  },
+  {
+    id: "H017",
+    subject: "history",
+    topic: "台灣史・戰後台灣",
+    level: "七下",
+    stem: "1987年台灣解除戒嚴後，政治與社會邁入快速民主化時期。下列哪一項政治變革發生於解嚴之後？",
+    options: ["實施地方縣市議員選舉", "廢除《動員戡亂時期臨時條款》、國會全面改選與總統直選", "成立中央銀行並發行新台幣", "設立高雄加工出口區"],
+    answer: 1,
+    explanation: "1987年解嚴後，開放黨禁報禁，1991年廢止動員戡亂時期臨時條款、1992年國會全面改選、1996年首次總統直選，台灣逐步完成民主轉型。"
+  },
+  {
+    id: "H018",
+    subject: "history",
+    topic: "中國史・先秦至魏晉",
+    level: "八上",
+    stem: "西周建立後，為了有效統治廣大的領土與征服的殷商遺民，周公輔政時實行了哪兩項相輔相成的制度？",
+    options: ["郡縣制與察舉制", "封建制度與宗法制度", "科舉制度與均田制", "井田制與一條鞭法"],
+    answer: 1,
+    explanation: "西周透過「封建制度」分封宗室、功臣與先代聖王後裔，並以血緣親疏為核心的「宗法制度」（嫡長子繼承制）維繫政治秩序與團結。"
+  },
+  {
+    id: "H019",
+    subject: "history",
+    topic: "中國史・先秦至魏晉",
+    level: "八上",
+    stem: "春秋戰國時期「百家爭鳴」，各學派針對當時的政治與社會混亂提出不同主張。若某位國君希望「以嚴刑峻法規範百姓，並強化君主集權」，他最可能採納哪一學派的思想？",
+    options: ["儒家", "道家", "墨家", "法家"],
+    answer: 3,
+    explanation: "法家（如商鞅、韓非）主張以法制、權術與威勢強化君主權威與國家效率，適合戰國兼併競爭的局勢，秦國即因商鞅變法而富強。"
+  },
+  {
+    id: "H020",
+    subject: "history",
+    topic: "中國史・先秦至魏晉",
+    level: "八上",
+    stem: "漢武帝時期在政治、經濟與思想上採取多項重要措施。下列哪一項屬於漢武帝在「思想文化」上的作為？",
+    options: ["實施「推恩令」削弱諸侯王勢力", "採納董仲舒建議，「罷黜百家，獨尊儒術」", "實行鹽鐵官營與均輸平準", "派遣張騫出使西域打通絲路"],
+    answer: 1,
+    explanation: "漢武帝採納董仲舒之議，獨尊儒術並設立太學，使儒家思想成為此後兩千多年中國傳統政治與社會的主流思想。"
+  },
+  {
+    id: "H021",
+    subject: "history",
+    topic: "中國史・先秦至魏晉",
+    level: "八上",
+    stem: "魏晉南北朝時期，門閥世族長期壟斷高官要職，形成「上品無寒門，下品無勢族」的現象。這種現象主要與當時實施的哪項選官制度有關？",
+    options: ["察舉制度", "九品官人法（九品中正制）", "科舉制度", "軍功爵制"],
+    answer: 1,
+    explanation: "曹魏時期創設九品官人法，由中正官評定人才品第，但後來品評標準淪為只看家世門第，造成世族壟斷政治。"
+  },
+  {
+    id: "H022",
+    subject: "history",
+    topic: "中國史・先秦至魏晉",
+    level: "八上",
+    stem: "北魏孝文帝推行漢化改革，包括遷都洛陽、改漢姓、穿漢服、說漢語以及鼓勵鮮卑與漢人通婚。這些措施對中國歷史發展最主要的影響為何？",
+    options: ["導致北魏立即滅亡於南方政權", "加速北方胡漢民族融合，為日後隋唐盛世奠定基礎", "使佛教徹底退出中國北方", "造成江南經濟超越北方"],
+    answer: 1,
+    explanation: "孝文帝的漢化政策大幅促進北方遊牧民族與漢人的文化與血緣融合，消弭族群對立，間接促成隋唐時期的統一與開放氣象。"
+  },
+  {
+    id: "H023",
+    subject: "history",
+    topic: "中國史・隋唐宋元",
+    level: "八上",
+    stem: "隋煬帝開鑿大運河，以洛陽為中心，北通涿郡、南達餘杭。這項工程在歷史上的正面影響為何？",
+    options: ["徹底解決黃河下游水患", "貫通南北水運交通，促進南北經濟與文化交流", "使長安成為當時世界唯一港口", "阻止了北方遊牧民族南下"],
+    answer: 1,
+    explanation: "隋代大運河連結海河、黃河、淮河、長江、錢塘江五大水系，雖勞民傷財導致隋亡，但對後世南北物資運輸與經濟整合貢獻極大。"
+  },
+  {
+    id: "H024",
+    subject: "history",
+    topic: "中國史・隋唐宋元",
+    level: "八上",
+    stem: "唐代文化呈現高度開放與多元包容的特色，長安城內可見來自波斯、大食、日本與新羅的商人、使節與留學生。下列哪項史實最能體現唐代對外文化的影響？",
+    options: ["日本推動「大化革新」，全面效法唐朝典章制度與都城規劃", "羅馬帝國派兵協助唐朝平定安史之亂", "唐朝將儒家經典改以阿拉伯文刻寫", "歐洲文藝復興直接源自唐朝雕版印刷術"],
+    answer: 0,
+    explanation: "唐代國力強盛、文化發達，日本派遣「遣唐使」學習唐朝律令、文字與建築（如平安京仿長安），推動大化革新。"
+  },
+  {
+    id: "H025",
+    subject: "history",
+    topic: "中國史・隋唐宋元",
+    level: "八上",
+    stem: "宋代在商業與科技發展上成就非凡。下列哪一項現象最能代表宋代商業高度發展的突破？",
+    options: ["政府嚴格規定所有城市只能在白天於「市」內交易", "出現世界上最早的紙幣「交子」，且打破坊市界線與時間限制", "完全廢除銅錢，全面改用銀元", "海上貿易僅限於對日本朝貢"],
+    answer: 1,
+    explanation: "北宋四川地區因貿易繁盛且鐵錢沉重，出現最早的紙幣「交子」；城市中也打破唐代坊市分離與宵禁限制，出現夜市與繁華的瓦子（娛樂場所）。"
+  },
+  {
+    id: "H026",
+    subject: "history",
+    topic: "中國史・隋唐宋元",
+    level: "八上",
+    stem: "13世紀蒙古帝國建立橫跨歐亞的大帝國，並開通多條驛道。這對當時歐亞大陸的歷史發展產生何種影響？",
+    options: ["使歐洲與中國完全斷絕往來長達三百年", "促進東西方交通與文化交流，如馬可波羅來華與中國火藥、印刷術西傳", "造成伊斯蘭教在西亞完全消失", "使日本成為蒙古帝國的直轄行省"],
+    answer: 1,
+    explanation: "蒙古西征與四大汗國時期（蒙古治世），交通障礙減少，驛站發達，促使東西方商旅、傳教士往來頻繁，中國三大發明（火藥、指南針、印刷術）也在這時期大量傳入歐洲。"
+  },
+  {
+    id: "H027",
+    subject: "history",
+    topic: "中國史・明清盛衰",
+    level: "八上",
+    stem: "明代中後期，江南地區出現「蘇湖熟，天下足」轉變為「湖廣熟，天下足」的現象。這種變化反映了當時江南地區何種經濟轉型？",
+    options: ["江南發生嚴重乾旱，無法種植任何作物", "江南農民大量改種桑樹、棉花等經濟作物並發展手工業，糧食改由長江中游供應", "明朝政府下令禁止江南種植水稻", "北方游牧民族南遷佔領江南農田"],
+    answer: 1,
+    explanation: "明代中後期江南商品經濟發達，農民多改種經濟價值較高的桑、棉以從事絲織、棉紡手工業，糧食轉而依賴湖廣（今湖北、湖南）供應。"
+  },
+  {
+    id: "H028",
+    subject: "history",
+    topic: "中國史・明清盛衰",
+    level: "八上",
+    stem: "明末清初，歐洲耶穌會傳教士（如利瑪竇、湯若望）來華傳教。他們能在中國宮廷與士大夫之間獲得尊重，主要採取了什麼策略？",
+    options: ["發動武裝護教戰爭迫使皇帝改信", "尊重中國傳統禮俗（如祭祖），並引進西方天文、曆法、數學等科學知識", "全面禁止中國人閱讀儒家經典", "以廉價工業產品免費發放給百姓"],
+    answer: 1,
+    explanation: "利瑪竇等耶穌會士採「合儒」與「學術傳教」路線，翻譯《幾何原本》、繪製世界地圖、修訂曆法，促進中西科學文化交流。"
+  },
+  {
+    id: "H029",
+    subject: "history",
+    topic: "中國史・明清盛衰",
+    level: "八上",
+    stem: "清代康熙、雍正、乾隆三朝被稱為「康雍乾盛世」，但同時也存在嚴厲的思想控制。下列哪一項措施最能說明清朝對漢人知識分子的思想鉗制？",
+    options: ["推行攤丁入畝", "大興「文字獄」並藉編修《四庫全書》銷毀禁書", "實施海禁與廣州一口通商", "設立軍機處"],
+    answer: 1,
+    explanation: "清初統治者為壓制漢人的反清意識，多次以文字作品中的字句羅織罪名，大興「文字獄」，並在編纂《四庫全書》時銷毀不利清廷的書籍。"
+  },
+  {
+    id: "H030",
+    subject: "history",
+    topic: "中國史・晚清至現代",
+    level: "八下",
+    stem: "1840年鴉片戰爭後，清廷與英國簽訂《南京條約》。該條約中哪一項規定破壞了中國的司法與關稅自主權？",
+    options: ["割讓香港島與賠償巨額軍費", "協定關稅，且後續條約確立英國享有領事裁判權", "開放北京為通商口岸", "允許外國軍艦自由航行長江"],
+    answer: 1,
+    explanation: "《南京條約》規定進出口稅率須與英國「秉公議定」（協定關稅），破壞關稅自主權；後續《虎門條約》等更確立領事裁判權，破壞司法主權。"
+  },
+  {
+    id: "H031",
+    subject: "history",
+    topic: "中國史・晚清至現代",
+    level: "八下",
+    stem: "19世紀下半葉，清廷內部有識之士推動「自強運動」（洋務運動），主張「師夷長技以制夷」。然而甲午戰爭的失敗證明自強運動仍有局限，其主要缺失為何？",
+    options: ["完全沒有引進任何西方武器與工廠", "僅著重器物層面的軍事與工業建設，未能觸及政治體制與教育制度的根本改革", "過度重視民主議會制度而忽略軍隊訓練", "遭到日本軍隊事前破壞所有兵工廠"],
+    answer: 1,
+    explanation: "自強運動（1861–1895）偏重「船堅砲利」的器物模仿，缺乏政治制度、官僚體系與國民素質的全面革新，因此在甲午戰爭中敗給全面西化的日本。"
+  },
+  {
+    id: "H032",
+    subject: "history",
+    topic: "中國史・晚清至現代",
+    level: "八下",
+    stem: "1919年「五四運動」最初是學生針對巴黎和會外交失敗的抗議行動，後來迅速擴大為全國性的社會與思想變革。五四運動期間提出的著名口號為何？",
+    options: ["驅除韃虜，恢復中華", "外爭主權，內除國賊", "扶清滅洋", "打倒列強，除軍閥"],
+    answer: 1,
+    explanation: "五四運動因山東問題（德國在山東權益轉讓給日本）引發，學生高喊「外爭主權，內除國賊」，並結合工人罷工、商人罷市，最終使中國代表拒簽凡爾賽和約。"
+  },
+  {
+    id: "H033",
+    subject: "history",
+    topic: "中國史・晚清至現代",
+    level: "八下",
+    stem: "1936年底爆發的「西安事變」成為中國現代史的重要轉折點。該事件對當時中國政局造成何種直接影響？",
+    options: ["國民政府立即向日本投降", "促成國共停止內戰，建立抗日民族統一戰線（第二次國共合作）", "中國共產黨在瑞金建立蘇維埃政府", "美國立即派兵直接登陸中國東北"],
+    answer: 1,
+    explanation: "張學良、楊虎城發動西安事變「兵諫」蔣中正，主張「停止內戰，一致抗日」，和平解決後促成國共合作共同抗日。"
+  },
+  {
+    id: "H034",
+    subject: "history",
+    topic: "中國史・晚清至現代",
+    level: "八下",
+    stem: "1978年以後，中華人民共和國在鄧小平領導下推動「改革開放」政策。下列哪一項措施屬於改革開放初期的經濟作法？",
+    options: ["推行「大躍進」與人民公社", "在農村實行家庭聯產承包責任制，並在東南沿海設立經濟特區（如深圳）", "發動「文化大革命」批判資本主義", "全面禁止外資進入中國市場"],
+    answer: 1,
+    explanation: "鄧小平推動改革開放，對內廢除人民公社、實施包產到戶提高農民意願；對外設立深圳、珠海等經濟特區吸引外資與技術。"
+  },
+  {
+    id: "H035",
+    subject: "history",
+    topic: "中國史・東亞現代化",
+    level: "八下",
+    stem: "19世紀末，日本透過「明治維新」迅速成為亞洲第一個現代化強國。相較於中國清末的改革，明治維新成功的重要原因之一為何？",
+    options: ["日本土地面積與人口遠大於中國", "日本推翻幕府後由中央集權政府全面推動政治、軍事、教育與產業西化", "日本獲得清朝無償提供所有軍事技術", "日本未曾與歐美列強簽訂任何條約"],
+    answer: 1,
+    explanation: "日本在「大政奉還」後建立統一的明治政府，同時進行政治立憲、廢藩置縣、義務教育與殖產興業，全方位西化改革因而成功。"
+  },
+  {
+    id: "H036",
+    subject: "history",
+    topic: "世界史・上古與中古",
+    level: "九上",
+    stem: "兩河流域（美索不達米亞）是人類古文明的發源地之一。下列哪一項文化遺產出自兩河流域？",
+    options: ["金字塔與象形文字", "《漢摩拉比法典》與楔形文字", "種姓制度與佛教", "奧林匹克運動會與民主政治"],
+    answer: 1,
+    explanation: "兩河流域的蘇美爾人發明楔形文字，巴比倫王國的漢摩拉比頒布《漢摩拉比法典》，為最早的成文法典之一。"
+  },
+  {
+    id: "H037",
+    subject: "history",
+    topic: "世界史・上古與中古",
+    level: "九上",
+    stem: "西元前5世紀的雅典被視為西方民主政治的搖籃，但當時的「雅典式民主」與現代民主仍有明顯差異。下列何者最能指出當時雅典民主的限制？",
+    options: ["公民大會只由國王一人決定國家大事", "只有成年男性公民有參政權，婦女、外邦人與奴隸皆被排除在外", "所有官員皆由考試成績決定", "雅典人民沒有言論自由"],
+    answer: 1,
+    explanation: "古希臘雅典實行直接民主，但公民資格嚴格限定為本邦成年男性自由民，佔人口多數的婦女、奴隸與外邦人均無政治權利。"
+  },
+  {
+    id: "H038",
+    subject: "history",
+    topic: "世界史・上古與中古",
+    level: "九上",
+    stem: "西羅馬帝國滅亡後，西歐進入中古時期（中世紀）。在政治分裂的局勢下，下列哪一個組織在西歐維繫了文化傳承並具有強大的精神與世俗影響力？",
+    options: ["羅馬天主教會", "伊斯蘭哈里發政權", "蒙古汗國", "雅典城邦聯盟"],
+    answer: 0,
+    explanation: "中古西歐封建林立、王權薄弱，羅馬天主教會透過修道院保存古典文化、提供教育與救濟，並擁有龐大土地與精神權威。"
+  },
+  {
+    id: "H039",
+    subject: "history",
+    topic: "世界史・上古與中古",
+    level: "九上",
+    stem: "11世紀末至13世紀末，歐洲基督教世界多次發動「十字軍東征」。雖然軍事上未能長期控制聖地耶路撒冷，但此事件對歐洲歷史產生了何種重要影響？",
+    options: ["導致歐洲完全停止與東方貿易", "促進東西方商業與文化交流，使歐洲城市復興並削弱了傳統封建貴族勢力", "使歐洲全面改信伊斯蘭教", "使拜占庭帝國重新統一整個歐洲"],
+    answer: 1,
+    explanation: "十字軍東征帶動地中海貿易復興，義大利商業城市興起，部分封建領主戰死或破產，間接有利於王權集中與後來文藝復興的孕育。"
+  },
+  {
+    id: "H040",
+    subject: "history",
+    topic: "世界史・近代歐洲轉型",
+    level: "九上",
+    stem: "14至16世紀興起於義大利的「文藝復興」，其核心精神「人文主義」主要強調下列何種觀點？",
+    options: ["否定人類一切理性，只追求死後進入天堂", "肯定人的價值與現世生活，重視古典希臘羅馬文化的學習", "主張廢除所有藝術創作與科學研究", "要求教會全面控制歐洲各國政府"],
+    answer: 1,
+    explanation: "文藝復興以「人文主義」為核心，擺脫中古神學的絕對束縛，重新肯定人的尊嚴、情感與理性，並從古希臘羅馬文化汲取靈感。"
+  },
+  {
+    id: "H041",
+    subject: "history",
+    topic: "世界史・近代歐洲轉型",
+    level: "九上",
+    stem: "1517年，馬丁・路德發表《九十五條論綱》，揭開宗教改革的序幕。馬丁・路德當時主要批評羅馬天主教會的哪項作法？",
+    options: ["使用拉丁文撰寫聖經", "販賣「贖罪券」以斂財，並主張「因信稱義」", "允許神職人員結婚", "反對歐洲各國君主統治"],
+    answer: 1,
+    explanation: "馬丁・路德反對教會販售贖罪券，提出「因信稱義」與《聖經》為最高權威，引發宗教改革並促成基督新教的分裂。"
+  },
+  {
+    id: "H042",
+    subject: "history",
+    topic: "世界史・近代歐洲轉型",
+    level: "九上",
+    stem: "15世紀末開始的「地理大發現」（大航海時代）促成了「哥倫布大交換」，使新舊大陸的物種彼此流通。下列哪一組農作物皆原產於美洲，並在大航海時代後傳入歐亞大陸？",
+    options: ["水稻、小麥、咖啡", "玉米、馬鈴薯、番薯、番茄", "茶葉、絲綢、香料", "蘋果、葡萄、橄欖"],
+    answer: 1,
+    explanation: "玉米、馬鈴薯、番薯、番茄、可可等原產於美洲，傳入歐亞後大幅提高糧食產量（如番薯與玉米傳入明清中國），深刻影響世界人口成長。"
+  },
+  {
+    id: "H043",
+    subject: "history",
+    topic: "世界史・革命與工業化",
+    level: "九下",
+    stem: "18世紀歐洲「啟蒙運動」時期，思想家們主張運用「理性」批判傳統專制與迷信。其中提出「三權分立」（行政、立法、司法互相制衡）以防止政府濫權的思想家是誰？",
+    options: ["洛克", "孟德斯鳩", "盧梭", "伏爾泰"],
+    answer: 1,
+    explanation: "法國啟蒙思想家孟德斯鳩在《論法的精神》中提出行政、立法、司法三權分立學說，深刻影響美國憲法與現代民主國家體制。"
+  },
+  {
+    id: "H044",
+    subject: "history",
+    topic: "世界史・革命與工業化",
+    level: "九下",
+    stem: "1789年法國大革命爆發後，制憲國民議會通過《人權宣言》。下列何者最符合《人權宣言》的核心精神？",
+    options: ["君權神授，國王的意志即是法律", "人生而自由平等，主權在民且私有財產神聖不可侵犯", "貴族與教士享有永久免稅特權", "禁止人民出版報紙與集會結社"],
+    answer: 1,
+    explanation: "《人權宣言》受啟蒙思想影響，宣示天賦人權、自由平等、法律面前人人平等及主權在民等原則。"
+  },
+  {
+    id: "H045",
+    subject: "history",
+    topic: "世界史・革命與工業化",
+    level: "九下",
+    stem: "18世紀中葉「工業革命」最早從英國開始，並由紡織業擴及交通與重工業。下列哪一項不是英國率先發生工業革命的有利條件？",
+    options: ["擁有豐富的煤與鐵礦資源", "海外殖民地廣大，提供原料來源與商品市場", "國內政局穩定、尊重私有財產與專利保護", "政府實施長達百年的鎖國政策保護手工業"],
+    answer: 3,
+    explanation: "英國擁有煤鐵資源、廣大殖民地市場與資金、政治穩定及圈地運動帶來的勞動力，且積極進行海外貿易，而非鎖國。"
+  },
+  {
+    id: "H046",
+    subject: "history",
+    topic: "世界史・革命與工業化",
+    level: "九下",
+    stem: "19世紀下半葉，歐洲列強掀起「新帝國主義」浪潮，大舉瓜分非洲與亞洲。相較於16世紀的舊帝國主義，新帝國主義最大的特徵為何？",
+    options: ["主要目的是尋找通往印度的新航線", "伴隨第二次工業革命，列強需要廣大市場傾銷工業產品、掠奪原料並進行資本輸出", "僅由西班牙與葡萄牙兩國主導", "完全透過和平購買方式取得殖民地"],
+    answer: 1,
+    explanation: "新帝國主義（19世紀末）建立在工業化與軍事實力之上，列強為爭奪原料、市場與投資場所而競相瓜分世界。"
+  },
+  {
+    id: "H047",
+    subject: "history",
+    topic: "世界史・二十世紀與當代",
+    level: "九下",
+    stem: "1914年「塞拉耶佛事件」成為第一次世界大戰的導火線。戰前歐洲已形成兩大軍事同盟對峙，請問當時屬於「協約國」陣營的主要國家包含下列何者？",
+    options: ["德國、奧匈帝國、鄂圖曼土耳其", "英國、法國、俄國", "德國、義大利、日本", "美國、德國、奧匈帝國"],
+    answer: 1,
+    explanation: "一戰前形成德、奧、義的「三國同盟」（同盟國，開戰後義轉投協約國，土與保加入同盟國）與英、法、俄的「三國協約」（協約國）。"
+  },
+  {
+    id: "H048",
+    subject: "history",
+    topic: "世界史・二十世紀與當代",
+    level: "九下",
+    stem: "1929年美國華爾街股市崩盤引發「經濟大恐慌」，並波及全球。這場危機對歐洲與日本政局產生的重大負面影響為何？",
+    options: ["各國紛紛裁減軍備並成立歐盟", "助長極端民族主義與極權政權（如德國納粹、日本軍國主義）崛起", "使蘇聯立即解體並改行資本主義", "促使美國立即取消所有關稅"],
+    answer: 1,
+    explanation: "經濟大恐慌導致嚴重失業與社會動盪，使部分民主基礎薄弱或戰敗國（如德國威瑪共和）轉向支持法西斯與納粹等極權政權，間接埋下二戰禍因。"
+  },
+  {
+    id: "H049",
+    subject: "history",
+    topic: "世界史・二十世紀與當代",
+    level: "九下",
+    stem: "第二次世界大戰結束後，世界形成以美國與蘇聯為首的「冷戰」格局（1947–1991）。下列哪一事件最能體現冷戰期間美蘇對抗的「歐洲分界」？",
+    options: ["柏林圍牆的修築與北約、華沙公約組織的對峙", "鴉片戰爭與《南京條約》的簽訂", "聯合國總部遷往日內瓦", "英國退出印度"],
+    answer: 0,
+    explanation: "冷戰期間，歐洲被邱吉爾形容為「鐵幕」隔開，美國主導北約（NATO）、蘇聯主導華沙公約組織，柏林圍牆更成為冷戰分裂的象徵。"
+  },
+  {
+    id: "H050",
+    subject: "history",
+    topic: "世界史・二十世紀與當代",
+    level: "九下",
+    stem: "1991年蘇聯解體後，冷戰正式結束，世界局勢進入「後冷戰時代」。下列何者最符合後冷戰時代的國際特徵？",
+    options: ["世界完全消弭所有區域戰爭與宗教衝突", "經濟全球化加速、區域組織（如歐盟、東協）發展，但區域衝突與恐怖主義仍存", "美蘇重新恢復兩極軍事對抗", "聯合國宣布解散"],
+    answer: 1,
+    explanation: "冷戰結束後，各國經貿整合與全球化（如WTO、歐盟）蓬勃發展，國際秩序朝向多極化，但族群、領土與恐怖主義等區域衝突依然存在。"
+  }
+];
+
+
+window.QUESTION_BANK_GEOGRAPHY = [
+  {
+    id: "G001",
+    subject: "geography",
+    topic: "地理通論・地圖與時區",
+    level: "七上",
+    stem: "某登山隊使用的等高線地形圖上，甲、乙兩條路線的起點與終點海拔高度皆相同，但甲路線穿越的等高線比乙路線密集許多。關於這兩條路線的敘述，下列何者正確？",
+    options: ["甲路線坡度較平緩，適合初學者", "甲路線坡度較陡峭，爬升較費力", "乙路線必定位於山頂鞍部", "兩條路線的坡度完全相同"],
+    answer: 1,
+    explanation: "在等高線地形圖中，等高線越密集代表單位水平距離內高度變化越大，即坡度越陡峭；等高線越稀疏代表坡度越平緩。"
+  },
+  {
+    id: "G002",
+    subject: "geography",
+    topic: "地理通論・地圖與時區",
+    level: "七上",
+    stem: "小華在比例尺 1：50,000 的地圖上，量得學校與車站之間的直線距離為 4 公分。請問學校與車站的實際直線距離約為多少？",
+    options: ["200 公尺", "2 公里", "20 公里", "5 公里"],
+    answer: 1,
+    explanation: "比例尺 1：50,000 表示圖上 1 公分等於實際 50,000 公分（即 500 公尺）。4 公分 × 500 公尺 = 2,000 公尺 = 2 公里。"
+  },
+  {
+    id: "G003",
+    subject: "geography",
+    topic: "地理通論・地圖與時區",
+    level: "七上",
+    stem: "台灣採用東經 120 度（UTC+8）作為標準時間，英國倫敦（UTC+0）採用格林威治標準時間。若台北時間為上午 10：00，此時倫敦的標準時間為何？（不考慮日光節約時間）",
+    options: ["同一天的凌晨 02：00", "同一天的下午 18：00", "前一天的下午 18：00", "同一天的上午 06：00"],
+    answer: 0,
+    explanation: "東經 120 度比 0 度經線快 120÷15 = 8 小時。台北 10：00 減去 8 小時，倫敦為同一天凌晨 02：00。"
+  },
+  {
+    id: "G004",
+    subject: "geography",
+    topic: "台灣地理・位置與地形",
+    level: "七上",
+    stem: "「北回歸線」通過台灣嘉義水上與花蓮瑞穗等地。這條重要緯線通過台灣，直接造成台灣氣候具有下列何種特徵？",
+    options: ["全島皆屬於終年無冬的熱帶氣候", "南部屬於熱帶氣候，中北部屬於副熱帶氣候", "全島皆屬於溫帶大陸性氣候", "冬季完全不會受到東北季風影響"],
+    answer: 1,
+    explanation: "北回歸線（23.5°N）為熱帶與副熱帶（溫帶）的分界線，通過台灣中南部，因此台灣以南屬熱帶季風氣候、以北屬副熱帶季風氣候。"
+  },
+  {
+    id: "G005",
+    subject: "geography",
+    topic: "台灣地理・位置與地形",
+    level: "七上",
+    stem: "台灣島是由板塊運動擠壓隆起而形成，造成台灣多高山與地震。請問形成台灣島的主要是哪兩個板塊碰撞？",
+    options: ["歐亞板塊與太平洋板塊", "歐亞板塊與菲律賓海板塊", "太平洋板塊與印澳板塊", "北美板塊與菲律賓海板塊"],
+    answer: 1,
+    explanation: "台灣位於歐亞板塊與菲律賓海板塊的交界帶，板塊擠壓使台灣山脈呈現南北走向，且地震與溫泉活動頻繁。"
+  },
+  {
+    id: "G006",
+    subject: "geography",
+    topic: "台灣地理・位置與地形",
+    level: "七上",
+    stem: "台灣四周海岸地形各具特色。若某地海岸以「珊瑚礁岩、海蝕平台與岬灣」聞名，且多天然良港，這最可能是台灣哪一帶的海岸特徵？",
+    options: ["西部沿海（彰化至台南）", "北部沿海（基隆至宜蘭頭城）", "東部沿海（花蓮至台東）", "澎湖群島的玄武岩方山"],
+    answer: 1,
+    explanation: "台灣北部海岸屬岬灣海岸（岩岸），因山脈逼近海岸加上海水侵蝕形成岬角與海灣（如基隆港）；西部為沙岸、東部為斷層海岸、南部恆春多珊瑚礁海岸。"
+  },
+  {
+    id: "G007",
+    subject: "geography",
+    topic: "台灣地理・氣候與水文",
+    level: "七上",
+    stem: "基隆與宜蘭在冬季時經常陰雨綿綿，甚至有「竹風蘭雨」之稱，而同一時期的台南與高雄卻陽光普照、降雨稀少。造成台灣南北冬季降水差異的主因為何？",
+    options: ["南部緯度較低，冬季沒有對流雨", "東北季風受中央山脈與雪山山脈阻擋，北部為迎風坡、南部為背風坡", "南部冬季受到西南季風吹拂", "北部海域有寒流經過"],
+    answer: 1,
+    explanation: "台灣冬季盛行東北季風，經過海面帶來水氣，在北部與東北部迎風面形成地形雨；越過山脈後水氣減少，使中南部成為背風側而呈現乾季。"
+  },
+  {
+    id: "G008",
+    subject: "geography",
+    topic: "台灣地理・氣候與水文",
+    level: "七上",
+    stem: "台灣雖然年平均降水量高達約 2,500 毫米，卻仍名列全球缺水風險地區之一。下列哪一項不是台灣水資源保存不易的主要原因？",
+    options: ["山高坡陡、河川短促，雨水迅速流入大海", "降水時間分布不均，集中在夏秋兩季", "人口密度高，單位面積用水需求大", "台灣地處高緯度，河川冬季全面結冰"],
+    answer: 3,
+    explanation: "台灣位於低緯度（熱帶與副熱帶），平地河川終年不結冰；缺水主因是地形陡峻導致逕流快速入海、降雨時空分布不均及人口稠密。"
+  },
+  {
+    id: "G009",
+    subject: "geography",
+    topic: "台灣地理・人口與聚落",
+    level: "七下",
+    stem: "台灣西部平原多為人口密集的「集村」，而部分山區或早期水資源分散、地形崎嶇處較常出現「散村」。下列哪一項因素最常促成集村的形成？",
+    options: ["當地治安極佳，居民不需互相照應", "農耕需要大量人力合作修築水利灌溉系統，或共同防禦治安風險", "每戶農田面積極為廣大且各自獨立", "當地禁止興建兩層樓以上的房屋"],
+    answer: 1,
+    explanation: "台灣中南部看天田與大型水圳灌溉區，居民常聚居形成集村，便於共用灌溉水源、農忙互助及早期防禦盜匪或族群衝突。"
+  },
+  {
+    id: "G010",
+    subject: "geography",
+    topic: "台灣地理・人口與聚落",
+    level: "七下",
+    stem: "近年來台灣面臨嚴重的人口結構轉變，已邁入「高齡社會」並逼近「超高齡社會」。這種人口結構變化對台灣社會帶來的直接挑戰為何？",
+    options: ["小學教室嚴重不足，需大量增建學校", "扶養比上升，勞動人口負擔加重且長照需求大增", "出生率大幅超越死亡率，人口爆炸", "青壯年失業率因勞動力過剩而飆升"],
+    answer: 1,
+    explanation: "台灣少子化與高齡化並存，導致幼年人口減少、老年人口比例攀升，青壯年（15–64歲）的扶老比與整體扶養負擔加重。"
+  },
+  {
+    id: "G011",
+    subject: "geography",
+    topic: "台灣地理・產業與區域",
+    level: "七下",
+    stem: "1980年代以後，台灣設立了新竹科學園區，帶動台灣產業成功轉型。政府選擇在新竹設立科學園區，最主要看重當地的哪項區位條件？",
+    options: ["擁有豐富的鐵礦與煤礦原料", "鄰近清華大學、陽明交通大學與工研院，具備高素質研發人才與技術支援", "地價全台灣最便宜且勞力最廉價", "擁有全台最大的深水貨櫃港"],
+    answer: 1,
+    explanation: "高科技產業屬於技術與知識密集產業，最重視研發人才與技術合作，新竹鄰近清大、交大與工研院，具備絕佳的人才與研發區位優勢。"
+  },
+  {
+    id: "G012",
+    subject: "geography",
+    topic: "台灣地理・產業與區域",
+    level: "七下",
+    stem: "台灣農業面對加入世界貿易組織（WTO）後的進口競爭，近年積極朝「精緻農業」與「休閒農業」轉型。下列哪一項作法最符合此轉型方向？",
+    options: ["全面砍除果樹改種低價飼料玉米", "結合在地文化與觀光體驗，發展有機栽種、產銷履歷與觀光果園", "完全停止農業生產，改為進口所有糧食", "大量增施化學農藥以降低短期成本"],
+    answer: 1,
+    explanation: "台灣農地零碎、人力成本較高，透過品牌化、產銷履歷、有機栽培與結合觀光體驗（六級產業化）可大幅提升農產品附加價值。"
+  },
+  {
+    id: "G013",
+    subject: "geography",
+    topic: "台灣地理・產業與區域",
+    level: "七下",
+    stem: "台灣東部的花蓮與台東地區，雖然擁有壯麗的峽谷與海岸景觀，但工商業規模遠不如西部。造成台灣東部經濟發展相對受限的最主要自然因素為何？",
+    options: ["年降水量過少，無法發展農業", "山脈阻隔導致對外交通較不便，且平原面積狹小", "終年氣溫過低，海水結冰無法通航", "完全沒有任何觀光資源"],
+    answer: 1,
+    explanation: "花東地區西有中央山脈阻隔、東臨太平洋，僅有狹長的花東縱谷平原，加上早期鐵公路交通受地形限制，產業與人口規模較西部小。"
+  },
+  {
+    id: "G014",
+    subject: "geography",
+    topic: "台灣地理・產業與區域",
+    level: "七下",
+    stem: "台灣離島中，哪一個群島主要由「火山噴發形成的玄武岩方山」構成，冬季受強勁東北季風影響，當地居民常以硓𥑮石砌築「菜宅」來防風？",
+    options: ["金門", "馬祖", "澎湖群島", "綠島"],
+    answer: 2,
+    explanation: "澎湖群島為火山熔岩冷卻形成的玄武岩台地（方山），因地勢平緩無高山屏障，冬季東北季風強勁，居民以珊瑚礁岩（硓𥑮石）建菜宅護農作物。"
+  },
+  {
+    id: "G015",
+    subject: "geography",
+    topic: "中國地理・地形與氣候",
+    level: "八上",
+    stem: "中國地勢呈現「西高東低，呈三級階梯狀分布」。這種地勢特徵對中國河川與氣候產生了何種重要影響？",
+    options: ["多數大河自東向西流入印度洋", "多數大河自西向東流入太平洋，且有利於夏季海洋濕潤氣流深入內陸", "使中國西北地區成為全境降雨最多的地方", "造成長江與黃河完全無法發展水力發電"],
+    answer: 1,
+    explanation: "西高東低的地勢使長江、黃河等大河順勢向東奔流入海，階梯交界處落差大富水力，且東低利於夏季東南季風將水氣帶入內陸。"
+  },
+  {
+    id: "G016",
+    subject: "geography",
+    topic: "中國地理・地形與氣候",
+    level: "八上",
+    stem: "中國「秦嶺—淮河」一線是重要的自然與人文地理分界線。下列關於該線「以南」與「以北」的比較，何者正確？",
+    options: ["以北一月均溫高於 0°C，以南低於 0°C", "以北年降水量多在 750 毫米以下、以旱作（小麥）為主；以南多在 750 毫米以上、以水田（稻米）為主", "以北河川終年不結冰，以南冬季結冰", "以北屬熱帶季風氣候，以南屬溫帶草原氣候"],
+    answer: 1,
+    explanation: "秦嶺—淮河大致與一月 0°C 等溫線、年雨量 750 毫米等雨線重合，形成「南稻北麥」、「南船北馬」的傳統地理差異。"
+  },
+  {
+    id: "G017",
+    subject: "geography",
+    topic: "中國地理・地形與氣候",
+    level: "八上",
+    stem: "中國西北地區（如新疆塔里木盆地）降水稀少，呈現乾燥氣候景觀，當地傳統農業多分布於山麓「綠洲」。造成該區乾燥的最主要原因為何？",
+    options: ["受到副熱帶高氣壓終年籠罩", "深居內陸距海遙遠，加上四周高山阻擋海洋水氣進入", "沿岸有強大寒流經過", "緯度過高導致水氣無法蒸發"],
+    answer: 1,
+    explanation: "中國西北地處歐亞大陸中心，距海遠且受青藏高原、天山等高山屏障，夏季季風難以抵達，因此氣候乾燥少雨。"
+  },
+  {
+    id: "G018",
+    subject: "geography",
+    topic: "中國地理・人口與經濟",
+    level: "八上",
+    stem: "中國人口分布極不均勻，若從黑龍江黑河到雲南騰衝畫一條直線（胡煥庸線），呈現「東南密集、西北稀疏」的格局。造成此現象的主因為何？",
+    options: ["政府嚴格禁止漢人前往西北旅遊", "東南部地形較平坦、氣候溫暖濕潤、交通與經濟發達；西北部多高山沙漠", "西北部完全沒有任何礦產資源", "東南部完全沒有任何自然災害"],
+    answer: 1,
+    explanation: "東南部為季風氣候區且多平原丘陵，農工商發達，環境負載力高；西北部為乾燥與高地氣候區，自然條件較嚴苛，人口密度低。"
+  },
+  {
+    id: "G019",
+    subject: "geography",
+    topic: "中國地理・人口與經濟",
+    level: "八上",
+    stem: "中國三大經濟圈中，「珠江三角洲」在改革開放初期能迅速崛起成為「世界工廠」，主要憑藉下列哪項區位優勢？",
+    options: ["擁有中國最豐富的石油與天然氣田", "緊鄰香港與澳門，便於引進資金與管理技術，且早期勞工與土地成本低", "是中國重工業與鋼鐵業最早的發源地", "位於長江出海口，腹地涵蓋整個華北"],
+    answer: 1,
+    explanation: "珠三角鄰近港澳，具備僑鄉與地理位置優勢，改革開放初期吸引大量港台外資設廠，發展出口導向的輕工業與電子組裝業。"
+  },
+  {
+    id: "G020",
+    subject: "geography",
+    topic: "中國地理・環境問題",
+    level: "八上",
+    stem: "黃河下游河床高出兩岸地面，形成著名的「地上懸河」，歷史上經常發生決口改道。造成黃河下游成為地上懸河的主因為何？",
+    options: ["上游冰川融化速度過快", "中游流經黃土高原帶來大量泥沙，至下游華北平原流速減緩而泥沙淤積", "下游地區人為開鑿過多運河", "下游地殼每年快速下陷數公尺"],
+    answer: 1,
+    explanation: "黃土高原土質疏鬆、植被遭破壞，雨水沖刷使黃河含沙量極高；進入下游平原後坡度平緩、流速變慢，泥沙淤積河床，人類不斷加高堤防遂成地上懸河。"
+  },
+  {
+    id: "G021",
+    subject: "geography",
+    topic: "世界地理・東北亞與東南亞",
+    level: "八下",
+    stem: "日本是一個島國，國內礦產與能源資源極度貧乏，卻成為世界主要工業大國。日本發展工業最依賴下列哪項優勢條件？",
+    options: ["國內擁有廣大平坦的草原可發展畜牧業", "多優良港灣利於海運進口原料與出口工業產品，且國民教育水準與技術研發能力高", "與歐美國家有陸路高鐵直接相連", "國內人口極少，資源消耗量低"],
+    answer: 1,
+    explanation: "日本工業帶主要集中於「太平洋沿岸」（如京濱、阪神工業區），利用海運便利進口原料、加工製造並出口高附加價值產品。"
+  },
+  {
+    id: "G022",
+    subject: "geography",
+    topic: "世界地理・東北亞與東南亞",
+    level: "八下",
+    stem: "東南亞位於亞洲與大洋洲、太平洋與印度洋的十字路口，自古即為東西方海上貿易要衝。其中控制太平洋與印度洋之間最繁忙航道的海峽是哪一個？",
+    options: ["台灣海峽", "麻六甲海峽", "白令海峽", "直布羅陀海峽"],
+    answer: 1,
+    explanation: "麻六甲海峽位於馬來半島與蘇門答臘島之間，是連接印度洋與太平洋（南海）的最短海上要道，新加坡即憑藉此區位成為世界重要轉運港。"
+  },
+  {
+    id: "G023",
+    subject: "geography",
+    topic: "世界地理・東北亞與東南亞",
+    level: "八下",
+    stem: "東南亞許多國家（如印尼、馬來西亞、泰國）在殖民時期被迫發展「熱帶栽培業」，至今仍出口大量橡膠、棕櫚油、咖啡與可可。熱帶栽培業具有下列何種經營特徵？",
+    options: ["耕地面積小、多種作物混種且主要供自家食用", "大規模單一作物種植、企業化經營，產品主要供外銷", "完全依賴冬季降雪灌溉", "只分布在溫帶高原地區"],
+    answer: 1,
+    explanation: "熱帶栽培業為殖民時期建立的商業性農業，特色是大規模、專業化、單一經濟作物、高度依賴國際市場價格波動。"
+  },
+  {
+    id: "G024",
+    subject: "geography",
+    topic: "世界地理・南亞與西亞",
+    level: "八下",
+    stem: "印度半島（南亞）屬於熱帶季風氣候，農業收成高度依賴「西南季風」帶來的雨水。若某年西南季風來得太晚或雨量過少，對印度將造成何種直接衝擊？",
+    options: ["喜馬拉雅山全面融雪引發海嘯", "農作物欠收引發乾旱與糧食危機", "冬季出現嚴重暴風雪", "印度洋海水完全乾涸"],
+    answer: 1,
+    explanation: "南亞雨季主要集中在 6–9 月的西南季風期，若季風不穩定（來遲或早退），極易造成嚴重乾旱與農業減產。"
+  },
+  {
+    id: "G025",
+    subject: "geography",
+    topic: "世界地理・南亞與西亞",
+    level: "八下",
+    stem: "近年來印度成為全球重要的「軟體外包與資訊服務中心」（如班加羅爾被稱為印度矽谷）。印度能發展此產業的有利條件不包括下列何者？",
+    options: ["英語普及度高，與歐美企業溝通無礙", "擁有大量受過良好數學與理工教育的專業人才", "與歐美地區有時差，可提供跨時區全天候服務", "國內石油儲量居世界第一，電力完全免費"],
+    answer: 3,
+    explanation: "印度資訊軟體產業崛起主因是英語優勢、理工人才眾多、薪資具競爭力及與美國的時差互補，並非因為石油儲量第一。"
+  },
+  {
+    id: "G026",
+    subject: "geography",
+    topic: "世界地理・南亞與西亞",
+    level: "八下",
+    stem: "西亞（中東）地區自古以來戰亂與衝突頻傳，成為國際關注焦點。下列哪一組因素最能說明西亞衝突不斷的原因？",
+    options: ["氣候過於寒冷且完全缺乏海岸線", "戰略位置重要、石油資源豐富，加上宗教（猶太、基督、伊斯蘭教）與族群矛盾", "人口密度世界最高，缺乏耕地與礦產", "受到歐洲聯盟強制軍事佔領"],
+    answer: 1,
+    explanation: "西亞位居歐亞非三洲交界（三洲五海之地），蘊藏全球最豐富石油，且是三大一神教聖地（耶路撒冷），歷史、宗教、水源與石油利益交織使衝突不斷。"
+  },
+  {
+    id: "G027",
+    subject: "geography",
+    topic: "世界地理・歐洲與俄羅斯",
+    level: "九上",
+    stem: "歐洲西部（如英國、法國、荷蘭）緯度與中國東北相近，但冬季卻溫暖許多、港口終年不凍，呈現「溫帶海洋性氣候」。造成此氣候特色的主因為何？",
+    options: ["阿爾卑斯山呈南北走向擋住北極冷風", "終年盛行西風，加上北大西洋暖流流經沿岸增溫增濕", "地中海海水溫度高達 40°C", "歐洲西部完全沒有山脈阻擋太陽輻射"],
+    answer: 1,
+    explanation: "西歐受盛行西風與北大西洋暖流影響，加上阿爾卑斯山呈東西走向不阻擋西風深入內陸，形成冬暖夏涼、全年有雨的溫帶海洋性氣候。"
+  },
+  {
+    id: "G028",
+    subject: "geography",
+    topic: "世界地理・歐洲與俄羅斯",
+    level: "九上",
+    stem: "南歐（如義大利、希臘、西班牙）屬於「地中海型氣候」，其氣候特徵為「夏乾冬雨」。當地農業為適應夏季乾燥少雨的環境，主要種植下列哪類作物？",
+    options: ["水稻與黃麻", "耐旱且根系深的橄欖、葡萄與柑橘", "甜菜與春小麥", "天然橡膠與椰子"],
+    answer: 1,
+    explanation: "地中海型氣候夏季受副熱帶高氣壓控制而炎熱乾燥，適合葉片有蠟質、根系深的耐旱木本作物（橄欖、葡萄、柑橘、無花果）。"
+  },
+  {
+    id: "G029",
+    subject: "geography",
+    topic: "世界地理・歐洲與俄羅斯",
+    level: "九上",
+    stem: "挪威西海岸以曲折深邃的「峽灣」地形聞名世界，吸引大批觀光客造訪。請問挪威峽灣主要是經過哪一種外營力作用形成的？",
+    options: ["風力侵蝕作用", "冰河侵蝕（冰蝕U型谷）後海水淹沒", "珊瑚礁堆積作用", "火山熔岩冷卻"],
+    answer: 1,
+    explanation: "高緯度的北歐在冰河時期受到強烈冰河侵蝕形成U型谷，冰河融化海平面上升後，海水倒灌進入谷地即形成峽灣。"
+  },
+  {
+    id: "G030",
+    subject: "geography",
+    topic: "世界地理・歐洲與俄羅斯",
+    level: "九上",
+    stem: "俄羅斯國土面積居世界第一，橫跨歐亞兩洲，但全國人口與經濟重心卻高度集中在歐洲部分（烏拉山以西）。其主要原因為何？",
+    options: ["亞洲部分完全沒有任何礦產與森林", "歐洲部分地形較平坦、氣候相對較溫暖且歷史開發較早", "亞洲部分規定禁止人類居住", "歐洲部分全年皆為熱帶氣候"],
+    answer: 1,
+    explanation: "俄羅斯歐陸部分（東歐平原）受大西洋水氣調節，氣候比西伯利亞溫和許多，且為俄羅斯歷史核心區（莫斯科、聖彼得堡），交通與城市密集。"
+  },
+  {
+    id: "G031",
+    subject: "geography",
+    topic: "世界地理・美洲",
+    level: "九上",
+    stem: "北美洲的地形分布大致呈現「西高、中低、東緩」的格局。其中美國中部大平原冬季常有來自北極的冷空氣長驅直入，夏季則有墨西哥灣暖濕氣流北上，造成龍捲風與寒害頻繁。這主要與北美洲哪項地形特徵有關？",
+    options: ["中部平原完全被火山包圍", "山脈（洛磯山脈、阿帕拉契山脈）皆呈南北走向，中間無東西向山脈阻擋氣流", "中部平原海拔高於 5,000 公尺", "墨西哥灣流屬於寒流"],
+    answer: 1,
+    explanation: "北美洲東西兩側山脈呈南北走向，中央大平原南北貫通，使冬季極地冷氣團可一路南下、夏季暖濕氣流北上交會，形成劇烈天氣變化。"
+  },
+  {
+    id: "G032",
+    subject: "geography",
+    topic: "世界地理・美洲",
+    level: "九上",
+    stem: "美國農業生產力居全球之冠，其農牧業經營具有「專業帶（如玉米帶、小麥帶、乳酪帶）」的空間分工特色。美國採行農業專業化生產的主要條件為何？",
+    options: ["地廣人稀、農場面積大，且高度機械化與交通運輸發達", "政府強制規定每位農民只能種一種作物", "美國缺乏工業技術，只能依賴大量人力耕作", "美國氣候全國各地完全一致"],
+    answer: 0,
+    explanation: "美國地廣人稀、資金與科技雄厚，配合各區氣候土壤條件（適地適種）與高度機械化、完善冷鏈運輸，形成大規模商業化專業農業帶。"
+  },
+  {
+    id: "G033",
+    subject: "geography",
+    topic: "世界地理・美洲",
+    level: "九上",
+    stem: "中南美洲（拉丁美洲）主要使用西班牙語與葡萄牙語，並以天主教為主要信仰。這種文化景觀的形成主要與下列哪段歷史背景有關？",
+    options: ["15世紀末大航海時代後，西班牙與葡萄牙長期殖民中南美洲", "中南美洲原住民原本就說西班牙語", "美國在20世紀初強迫中南美洲改信天主教", "拿破崙將拉丁語推廣至南美洲"],
+    answer: 0,
+    explanation: "1494年《托爾德西里亞斯條約》劃分西、葡勢力範圍，葡萄牙殖民巴西（葡語），西班牙殖民中南美其餘多數地區（西語），並傳入天主教。"
+  },
+  {
+    id: "G034",
+    subject: "geography",
+    topic: "世界地理・美洲",
+    level: "九上",
+    stem: "南美洲亞馬遜盆地擁有全球面積最大的熱帶雨林，被稱為「地球之肺」。近年來因大規模砍伐雨林作為牧場、農田與採礦，可能引發下列何種全球性環境問題？",
+    options: ["全球大氣二氧化碳濃度上升，加劇溫室效應與全球暖化，並造成生物多樣性銳減", "導致南極洲冰層迅速增厚", "使太平洋海水鹽度大幅下降", "使撒哈拉沙漠變成熱帶雨林"],
+    answer: 0,
+    explanation: "熱帶雨林吸收大量二氧化碳並孕育全球一半以上物種，濫伐與焚林不僅釋放大量碳排加劇暖化，也破壞棲地導致物種滅絕。"
+  },
+  {
+    id: "G035",
+    subject: "geography",
+    topic: "世界地理・非洲與大洋洲",
+    level: "九下",
+    stem: "非洲大陸大部分位於南北回歸線之間，素有「熱帶大陸」之稱，其氣候帶呈現以赤道為中心「南北對稱」分布的特色。然而東非赤道地區（如肯亞、坦尚尼亞）卻呈現草原景觀而非熱帶雨林，其主因為何？",
+    options: ["東非沿岸有強烈寒流經過", "東非高原地勢較高，氣溫較低、對流較弱，形成高地熱帶草原", "東非居民將所有雨林砍伐殆盡", "東非位於背風側，終年無雨"],
+    answer: 1,
+    explanation: "東非赤道一帶為東非高原，海拔較高使氣溫隨高度遞減，對流雨不如剛果盆地旺盛，因而形成氣候涼爽的熱帶草原（莽原）氣候。"
+  },
+  {
+    id: "G036",
+    subject: "geography",
+    topic: "世界地理・非洲與大洋洲",
+    level: "九下",
+    stem: "非洲撒哈拉沙漠以南的「沙赫爾（Sahel）」地區，近年來面臨嚴重的「沙漠化」危機。造成該區沙漠化加速的人為因素主要為何？",
+    options: ["過度放牧、過度開墾與濫伐薪炭林，破壞脆弱的地表植被", "大量興建跨國高速鐵路", "長期人工降雨導致土壤流失", "石油開採導致地表全面結冰"],
+    answer: 0,
+    explanation: "沙赫爾位於乾燥與濕潤草原過渡帶，人口快速成長導致過度放牧、超限耕作與砍伐灌木，使土壤裸露流失，加劇沙漠化。"
+  },
+  {
+    id: "G037",
+    subject: "geography",
+    topic: "世界地理・非洲與大洋洲",
+    level: "九下",
+    stem: "澳洲（澳大利亞）國土廣大，但人口與主要大城市（如雪梨、墨爾本）卻高度集中在東南沿海地區。其最主要的原因為何？",
+    options: ["中西部為廣大的乾燥沙漠與草原，東南沿海氣候較濕潤且開發較早", "澳洲政府規定內陸地區不得興建住宅", "西北部終年被冰川覆蓋", "東南沿海距離歐洲最近"],
+    answer: 0,
+    explanation: "澳洲受副熱帶高氣壓與大分水嶺阻擋水氣影響，中西部廣大地區為沙漠與半乾燥氣候；東南部為溫帶海洋性與夏雨型暖濕氣候，最適合人居與農牧。"
+  },
+  {
+    id: "G038",
+    subject: "geography",
+    topic: "世界地理・非洲與大洋洲",
+    level: "九下",
+    stem: "紐西蘭以純淨自然景觀與發達的畜牧業聞名，其農業生產主要出口乳製品、羊肉與羊毛，且有「天然地理教室」之稱（可見冰河、火山、峽灣）。紐西蘭適合發展酪農業的自然條件為何？",
+    options: ["屬於終年濕潤的溫帶海洋性氣候，有利多汁牧草終年生長", "全國皆為平坦無山的沙漠", "夏季極端高溫乾燥，適合放牧綿羊", "鄰近北極圈，可天然冷凍乳製品"],
+    answer: 0,
+    explanation: "紐西蘭位居南半球西風帶，屬溫帶海洋性氣候，冬暖夏涼、全年有雨，牧草終年茂盛，適合放牧牛羊與發展乳酪業。"
+  },
+  {
+    id: "G039",
+    subject: "geography",
+    topic: "世界地理・兩極與全球議題",
+    level: "九下",
+    stem: "全球暖化導致北極地區夏季海冰面積大幅縮減。這項變化除了影響北極熊棲地外，也對國際航運與資源開發產生什麼影響？",
+    options: ["使蘇伊士運河完全乾涸", "「北極航道」通航時間延長，縮短歐亞航程，並引發各國對北極油氣與航權的競逐", "使南極洲與北極洲陸地相連", "導致全球海平面大幅下降"],
+    answer: 1,
+    explanation: "北極海冰融化使夏季可通航的東北航道（北方海路）與西北航道價值提升，同時也引發俄羅斯、美國、加拿大等國對北極資源與主權的競爭。"
+  },
+  {
+    id: "G040",
+    subject: "geography",
+    topic: "世界地理・兩極與全球議題",
+    level: "九下",
+    stem: "南極洲與北極地區在地理環境上有明顯差異。下列關於南極洲的敘述，何者正確？",
+    options: ["南極洲是一片四周被陸地包圍的海洋", "南極洲為被厚重冰層覆蓋的大陸，目前無永久定居居民，受《南極條約》保護僅供和平科研", "南極洲氣候比北極溫暖許多", "南極洲有大量北極熊與因紐特人居住"],
+    answer: 1,
+    explanation: "北極是「陸包海」（北極海周圍為歐亞北美大陸，有原住民因紐特人與北極熊）；南極是「海包陸」（南極大陸，平均海拔高且更寒冷，有企鵝與各國科學研究站）。"
+  },
+  {
+    id: "G041",
+    subject: "geography",
+    topic: "地理通論・氣候判讀",
+    level: "七上",
+    stem: "某地氣溫與降水資料顯示：一月均溫約 2°C、七月均溫約 24°C，全年各月降水均勻，年降水量約 850 毫米。該地最可能位於下列哪個氣候區？",
+    options: ["熱帶雨林氣候", "溫帶海洋性氣候", "地中海型氣候", "極地氣候"],
+    answer: 1,
+    explanation: "一月（冬）均溫在 0°C 以上、七月（夏）約 20°C 左右（冬暖夏涼、年溫差小），且全年降水均勻無明顯乾季，為標準的北半球溫帶海洋性氣候（如倫敦、巴黎）。"
+  },
+  {
+    id: "G042",
+    subject: "geography",
+    topic: "地理通論・氣候判讀",
+    level: "七上",
+    stem: "若一張氣候圖顯示「七月氣溫最低（約 10°C），一月氣溫最高（約 25°C）」，且七月降水最多、一月降水最少。請問該地最可能位於哪個地區？",
+    options: ["南半球的羅馬", "南半球的地中海型氣候區（如澳洲伯斯或南非開普敦）", "北半球的台北", "北半球的倫敦"],
+    answer: 1,
+    explanation: "七月氣溫最低、一月最高，表示位於「南半球」；冬季（7月）多雨、夏季（1月）乾燥，符合南半球的地中海型氣候特徵。"
+  },
+  {
+    id: "G043",
+    subject: "geography",
+    topic: "台灣地理・環境與災害",
+    level: "七下",
+    stem: "台灣西南沿海（如雲林、嘉義、屏東部分地區）近年來出現嚴重的「地層下陷」問題，每逢大雨或颱風易發生海水倒灌與淹水。造成該區地層下陷最主要的人為原因為何？",
+    options: ["大量興建高速鐵路高架橋", "養殖漁業與農工業長期超抽地下水", "海水溫度升高導致岩石溶解", "開採海底煤礦"],
+    answer: 1,
+    explanation: "台灣西南沿海養殖漁業發達（需大量淡水與海水混合），加上地面水供應不足，長期超抽地下水導致地下含水層壓密，引起不可逆的地層下陷。"
+  },
+  {
+    id: "G044",
+    subject: "geography",
+    topic: "台灣地理・環境與災害",
+    level: "七下",
+    stem: "台灣山區每逢夏季颱風或梅雨帶來豪雨時，常發生土石流災害。下列哪一組條件同時存在時，最容易引發土石流？",
+    options: ["平坦海岸、乾燥氣候、茂密森林", "陡峭坡度、豐富鬆散土石、短時間大量強降雨", "高緯度凍土、緩坡、微風", "玄武岩方山、少雨、風力強"],
+    answer: 1,
+    explanation: "土石流形成的三要素為：充足的鬆散土石（如地震或過度開發山坡地）、足夠的坡度（地形陡峭）以及大量的水分（豪雨）。"
+  },
+  {
+    id: "G045",
+    subject: "geography",
+    topic: "中國地理・區域發展",
+    level: "八上",
+    stem: "中國推動「南水北調」工程，將長江流域的水資源調往華北平原與北京、天津等地。政府推動這項跨流域調水工程的主要原因為何？",
+    options: ["華北地區水資源嚴重不足，但人口眾多且工農業用水需求極大", "長江流域終年乾旱，需要黃河供水", "為了改善青藏高原的結冰問題", "為了讓長江徹底改道流入渤海"],
+    answer: 0,
+    explanation: "中國水資源「南多北少」，華北地區（黃淮海流域）人口與耕地佔比高但水資源僅佔全國少數，地下水超採嚴重，故推動南水北調以緩解華北缺水。"
+  },
+  {
+    id: "G046",
+    subject: "geography",
+    topic: "世界地理・歐盟與區域整合",
+    level: "九上",
+    stem: "歐洲聯盟（EU）是目前世界上整合程度最高的區域組織，成員國之間取消關稅壁壘，並有許多國家共同使用「歐元」。歐盟成立與深化整合對歐洲經濟的主要好處為何？",
+    options: ["完全禁止歐洲商品出口到亞洲", "消除貿易障礙、促進商品、資金與勞動力自由流通，擴大單一市場規模以提升國際競爭力", "使歐洲各國完全廢除本國語言", "確保所有歐洲國家不再需要繳稅"],
+    answer: 1,
+    explanation: "歐盟建立單一市場與貨幣同盟（歐元區），降低跨國交易與匯兌成本，提升內部資源配置效率並增強在全球經貿談判中的影響力。"
+  },
+  {
+    id: "G047",
+    subject: "geography",
+    topic: "世界地理・非洲經濟",
+    level: "九下",
+    stem: "非洲擁有極為豐富的礦產資源（如鑽石、黃金、石油、鈷礦），但許多非洲國家至今仍面臨貧窮與經濟脆弱的困境。這種現象與下列哪一項經濟結構最相關？",
+    options: ["長期出口未經加工的初級農礦原料，價格受國際市場波動大，且缺乏本地製造業與技術累積", "非洲完全沒有任何港口可對外貿易", "非洲所有國家都禁止外國企業投資", "非洲人口過少無法開採礦產"],
+    answer: 0,
+    explanation: "承襲殖民時期單一經濟結構，許多非洲國家依賴出口低附加價值的初級原料，再高價進口工業製品，加上基礎建設不足與政局動盪，難以累積財富。"
+  },
+  {
+    id: "G048",
+    subject: "geography",
+    topic: "地理通論・工業區位",
+    level: "九下",
+    stem: "某跨國運動鞋品牌將設計總部與行銷部門設在美國，而將組裝工廠設在東南亞的越南與印尼。這種跨國企業的生產空間分工，主要考量東南亞具備哪項區位優勢？",
+    options: ["市場區位（當地消費者購買力最高）", "勞力區位（相對充沛且低廉的勞動力成本）", "技術區位（全球頂尖的研發大學集中）", "動力區位（廉價核能發電）"],
+    answer: 1,
+    explanation: "製鞋、成衣與電子組裝等勞力密集產業，為降低生產成本，常將製造環節移往勞工充足且工資較低的開發中國家（勞力區位）。"
+  },
+  {
+    id: "G049",
+    subject: "geography",
+    topic: "地理通論・交通與貿易",
+    level: "九下",
+    stem: "全球貨櫃海運貿易中，連接「大西洋」與「太平洋」、大幅縮短美國東岸與亞洲之間航程的重要人工運河為何？",
+    options: ["蘇伊士運河", "巴拿馬運河", "京杭大運河", "基爾運河"],
+    answer: 1,
+    explanation: "巴拿馬運河位於中美洲巴拿馬地峽，連接大西洋與太平洋，船隻不必繞行南美洲南端合恩角；蘇伊士運河則連接地中海與紅海（大西洋與印度洋）。"
+  },
+  {
+    id: "G050",
+    subject: "geography",
+    topic: "台灣地理・都市與交通",
+    level: "七下",
+    stem: "台灣高速鐵路通車後，大幅縮短西部走廊南北往來時間，使台北、台中、高雄形成「一日生活圈」。此交通建設最可能對台灣空間結構帶來何種影響？",
+    options: ["使東部花蓮的人口瞬間超越台北", "強化大都會區之間的通勤與商務連結，並帶動高鐵站區周邊開發（如桃園青埔、新竹竹北）", "使台灣所有公路完全廢棄不用", "造成台灣稻米產量倍增"],
+    answer: 1,
+    explanation: "高鐵具高速、準點特性，產生「時空收斂」效應，促使跨縣市通勤人口增加，並帶動站區周邊房地產與商務發展。"
+  }
+];
+
+
+window.QUESTION_BANK_CIVICS = [
+  {
+    id: "C001",
+    subject: "civics",
+    topic: "個人與社會・人權與平權",
+    level: "七上",
+    stem: "某公司招募儲備幹部時，在徵才公告上寫著「限男性，身高需 175 公分以上」，即使該職位為內勤文書工作。此公司的作法最可能違反下列哪一項法律或原則？",
+    options: ["《性別平等工作法》與憲法平等權", "《著作權法》", "《消費者保護法》", "《地方制度法》"],
+    answer: 0,
+    explanation: "除非工作性質確實僅適合特定性別，否則雇主不得因性別或性傾向對求職者有差別待遇，此舉違反《性別平等工作法》與平等原則。"
+  },
+  {
+    id: "C002",
+    subject: "civics",
+    topic: "個人與社會・媒體識讀",
+    level: "七下",
+    stem: "網路社群上常流傳未經查證的驚悚標題新聞或「假訊息」。具備良好「媒體識讀」能力的公民在看到可疑訊息時，最合適的作法為何？",
+    options: ["立刻轉傳給所有親友群組提醒大家", "檢視消息來源、比對多家可信媒體或查證事實查核中心，不輕易轉傳", "只要按讚數很多就一定是真的", "留言謾罵發文者以制止假訊息"],
+    answer: 1,
+    explanation: "媒體識讀強調批判思考與查證能力，面對疑似不實訊息應查明出處、比對權威來源或透過事實查核平台確認，避免成為假訊息傳播者。"
+  },
+  {
+    id: "C003",
+    subject: "civics",
+    topic: "個人與社會・社會規範",
+    level: "七上",
+    stem: "在人類社會中，「風俗習慣」、「宗教信仰」、「倫理道德」與「法律」皆屬於社會規範。相較於其他三者，法律最主要的特徵為何？",
+    options: ["完全依賴個人內心良知約束，沒有外在處罰", "由國家公權力制定並執行，具有強制力，違反者將受國家制裁", "只適用於成年人，未成年人完全不受限制", "內容永遠不會隨著時代改變"],
+    answer: 1,
+    explanation: "法律是由國家立法機關制定、透過公權力強制執行的社會規範，違反法律會面臨刑事、民事或行政上的制裁。"
+  },
+  {
+    id: "C004",
+    subject: "civics",
+    topic: "個人與社會・志願結社",
+    level: "七下",
+    stem: "社區居民為了改善公園環境與照顧獨居長者，自發成立「社區發展協會」，定期舉辦淨街與共餐活動。這種組織在公民社會中屬於哪一類團體？",
+    options: ["營利事業機構", "非政府組織（NGO）／志願結社", "中央行政機關", "司法審判機關"],
+    answer: 1,
+    explanation: "民眾基於共同理念或公益目的，自願組成、不以營利為目的的民間團體屬於志願結社（非政府組織／非營利組織），有助於凝聚公民意識與監督政府。"
+  },
+  {
+    id: "C005",
+    subject: "civics",
+    topic: "政治與民主・憲法基本權",
+    level: "八上",
+    stem: "小美因認為市政府開罰的交通罰單有誤，依法向主管機關提起「訴願」，若仍不服則可向行政法院提起「行政訴訟」。小美此舉是在行使《憲法》保障的哪一項基本權利？",
+    options: ["平等權", "受益權中的請願、訴願及訴訟權", "參政權中的選舉權", "表現自由中的集會結社權"],
+    answer: 1,
+    explanation: "當人民權利受到公權力違法或不當侵害時，透過訴願與行政訴訟尋求救濟，屬於《憲法》第 16 條保障的受益權（司法救濟權）。"
+  },
+  {
+    id: "C006",
+    subject: "civics",
+    topic: "政治與民主・憲法基本權",
+    level: "八上",
+    stem: "我國《憲法》第 23 條規定，人民的基本權利除為防止妨礙他人自由、避免緊急危難、維持社會秩序或增進公共利益所必要者外，不得以「法律」限制之。這項條文體現了何種法治原則？",
+    options: ["法律保留原則與比例原則", "罪刑法定原則中的溯及既往", "權力集中原則", "地方自治優先原則"],
+    answer: 0,
+    explanation: "限制人民基本權利必須符合「公益目的」、有「法律授權」（法律保留原則），且手段須合乎「必要性」（比例原則），不可過度侵害人權。"
+  },
+  {
+    id: "C007",
+    subject: "civics",
+    topic: "政治與民主・中央政府體制",
+    level: "八上",
+    stem: "依我國《憲法》與增修條文規定，下列哪一個機關負責「審查中央政府總預算案、制定與修正法律，並對行政院院長提出不信任案」？",
+    options: ["總統府", "立法院", "司法院", "監察院"],
+    answer: 1,
+    explanation: "立法院為我國最高立法機關，職權包括議決法律案、預算案、戒嚴案、大赦案、宣戰案、媾和案、條約案，並可質詢行政院官員及提出不信任案（倒閣）。"
+  },
+  {
+    id: "C008",
+    subject: "civics",
+    topic: "政治與民主・中央政府體制",
+    level: "八上",
+    stem: "若立法院對行政院院長提出「不信任案」且獲得通過，依照我國《憲法增修條文》規定，後續的憲政程序為何？",
+    options: ["總統必須立即下台重新選舉", "行政院院長應於十日內提出辭職，並得同時呈請總統解散立法院", "司法院大法官將接管行政院", "監察院直接任命新的行政院院長"],
+    answer: 1,
+    explanation: "當不信任案通過後，行政院長須於 10 日內辭職，並得呈請總統經諮詢立法院院長後「解散立法院」，重新舉行立法委員選舉以解決政治僵局。"
+  },
+  {
+    id: "C009",
+    subject: "civics",
+    topic: "政治與民主・中央政府體制",
+    level: "八上",
+    stem: "我國中央政府採五權分立制度，其中「監察院」的主要職權不包括下列何者？",
+    options: ["對違法失職的公務員提出彈劾案與糾舉案", "對行政機關的施政缺失提出糾正案", "審計中央及地方政府決算", "審理一般民眾之間的離婚與債務民事訴訟"],
+    answer: 3,
+    explanation: "審理民事、刑事及行政訴訟屬於「司法院」（各級法院）的職權；監察院負責彈劾、糾舉、糾正與審計（審計部隸屬監察院）。"
+  },
+  {
+    id: "C010",
+    subject: "civics",
+    topic: "政治與民主・地方自治",
+    level: "八上",
+    stem: "我國實施地方自治，地方政府分為行政機關與立法機關。下列哪一組機關分別屬於「直轄市」的行政機關與立法機關？",
+    options: ["縣政府、縣議會", "市政府、市議會（如台北市政府、台北市議會）", "鄉公所、鄉民代表會", "行政院、立法院"],
+    answer: 1,
+    explanation: "直轄市（台北、新北、桃園、台中、台南、高雄）與省轄市（基隆、新竹、嘉義）的行政機關為市政府、立法機關為市議會。"
+  },
+  {
+    id: "C011",
+    subject: "civics",
+    topic: "政治與民主・地方自治",
+    level: "八上",
+    stem: "中央政府與地方政府之間若發生權限爭議（何者歸中央、何者歸地方），依我國《憲法》規定應採「均權制度」，此制度的劃分標準為何？",
+    options: ["一律由中央政府全權決定", "事務有全國一致之性質者屬於中央，有因地制宜之性質者屬於地方", "凡是花錢的事務都歸中央，收稅的都歸地方", "依各縣市人口多寡決定"],
+    answer: 1,
+    explanation: "《憲法》第 111 條採均權制度，凡具全國一致性者歸中央（如國防、外交），具因地制宜性者歸地方（如地方交通、垃圾清運）。"
+  },
+  {
+    id: "C012",
+    subject: "civics",
+    topic: "政治與民主・選舉與投票",
+    level: "八上",
+    stem: "民主國家的選舉須符合「普通、平等、直接、無記名」四大原則。某村長選舉時，村長候選人派人站在投票所外記錄誰有來投票，或要求選民拍照證明投給誰。此行為主要違反哪一項選舉原則？",
+    options: ["普通原則", "平等原則", "直接原則", "無記名（秘密）原則"],
+    answer: 3,
+    explanation: "無記名原則（秘密投票）確保選民能依自由意志投票而不受脅迫或監視；亮票或拍選票皆違反秘密投票原則。"
+  },
+  {
+    id: "C013",
+    subject: "civics",
+    topic: "政治與民主・選舉與投票",
+    level: "八上",
+    stem: "我國《公職人員選舉罷免法》中，候選人若透過贈送禮品、現金或免費招待旅遊等方式換取選民投票支持，這種破壞選舉公正性的行為稱為什麼？",
+    options: ["政治獻金", "賄選（買票）", "公民複決", "政策遊說"],
+    answer: 1,
+    explanation: "以金錢、財物或其他不正利益影響選民投票意向屬於「賄選」，在刑法與選罷法上皆屬犯罪行為，當選無效且須負刑責。"
+  },
+  {
+    id: "C014",
+    subject: "civics",
+    topic: "政治與民主・政黨政治",
+    level: "八上",
+    stem: "在民主國家中，除了執政黨之外，通常還有反對黨（在野黨）的存在。下列何者是「政黨政治」健全運作的重要功能？",
+    options: ["確保執政黨永遠不會下台", "匯集民意、培養政治人才，並由在野黨監督制衡執政黨，提供選民替代選擇", "由政黨直接任命法官判決案件", "禁止人民自行組織新政黨"],
+    answer: 1,
+    explanation: "政黨透過提名候選人參與選舉、匯集並表達民意；政黨輪替與在野黨監督能防止權力腐化，維持民主政治活力。"
+  },
+  {
+    id: "C015",
+    subject: "civics",
+    topic: "政治與民主・公民參與",
+    level: "八上",
+    stem: "「公民投票」是直接民主的展現。依照我國現行《公民投票法》規定，年滿幾歲的中華民國國民，未受監護宣告者，即擁有公民投票權？",
+    options: ["16 歲", "18 歲", "20 歲", "23 歲"],
+    answer: 1,
+    explanation: "我國《公民投票法》已將公投年齡下修至「18 歲」（選舉權依憲法規定目前仍為 20 歲，兩者須注意區分）。"
+  },
+  {
+    id: "C016",
+    subject: "civics",
+    topic: "法律生活・法律責任",
+    level: "八下",
+    stem: "阿明騎機車未戴安全帽又闖紅燈，結果撞傷路人小陳並導致小陳機車損壞。請問阿明在此事件中，可能面臨哪些法律責任？",
+    options: ["僅有行政責任（罰鍰）", "同時須負行政責任（違規罰鍰）、刑事責任（過失傷害）與民事責任（損害賠償）", "僅有民事責任，因為他不是故意的", "只需向小陳口頭道歉即可免責"],
+    answer: 1,
+    explanation: "未戴安全帽與闖紅燈違反《道路交通管理處罰條例》（行政責任）；過失撞傷人觸犯《刑法》過失傷害罪（刑事責任）；造成身體受傷與財物損失須負《民法》侵權行為損害賠償（民事責任）。"
+  },
+  {
+    id: "C017",
+    subject: "civics",
+    topic: "法律生活・民事法",
+    level: "八下",
+    stem: "依我國現行《民法》規定，自然人年滿幾歲即為「成年」，具有完全行為能力，可獨立簽訂契約、購買高價商品或申辦門號而不須法定代理人同意？",
+    options: ["16 歲", "18 歲", "20 歲", "22 歲"],
+    answer: 1,
+    explanation: "自 2023 年 1 月 1 日起，我國《民法》成年年齡正式由 20 歲下修為「18 歲」，滿 18 歲即具完全行為能力。"
+  },
+  {
+    id: "C018",
+    subject: "civics",
+    topic: "法律生活・刑事法",
+    level: "八下",
+    stem: "「行為之處罰，以行為時之法律有明文規定者為限。」這句話源自《刑法》第 1 條，代表現代刑事法治的哪一項核心原則？",
+    options: ["無罪推定原則", "罪刑法定原則", "契約自由原則", "誠實信用原則"],
+    answer: 1,
+    explanation: "罪刑法定原則要求犯罪與刑罰必須由法律事先明文規定，禁止類推適用與溯及既往處罰，以保障人民免於司法專斷。"
+  },
+  {
+    id: "C019",
+    subject: "civics",
+    topic: "法律生活・刑事法",
+    level: "八下",
+    stem: "在刑事訴訟程序中，「被告未經審判證明有罪確定前，推定其為無罪」。這項「無罪推定原則」的實務意義為何？",
+    options: ["檢察官或警察不需舉證即可直接判被告有罪", "舉證責任在於檢察官，若證據不足以證明犯罪，法院應判決無罪", "媒體可以事先在新聞上宣布嫌犯就是罪犯", "被告必須自己證明自己沒有犯罪才能回家"],
+    answer: 1,
+    explanation: "無罪推定原則是人權保障基石，代表被告不負自證清白的義務，須由檢察官提出充分證據證明其有罪。"
+  },
+  {
+    id: "C020",
+    subject: "civics",
+    topic: "法律生活・少年保護",
+    level: "八下",
+    stem: "14 歲的小強（國中二年級）因一時衝動在超商竊取物品。依我國《少年事件處理法》的立法精神，法院在處理小強的案件時，主要目的為何？",
+    options: ["處以比成年人更嚴重的無期徒刑以示懲戒", "以「保護、輔導與矯正」為優先，協助少年健全成長並重返社會", "直接將其姓名與照片公布於全國新聞媒體", "免除其父母的一切監護責任"],
+    answer: 1,
+    explanation: "《少年事件處理法》適用於 12 歲以上未滿 18 歲之少年，強調「保護優先、教養替代刑罰」，著重保護管束或感化教育等保護處分，並保障少年隱私。"
+  },
+  {
+    id: "C021",
+    subject: "civics",
+    topic: "法律生活・消費者保護",
+    level: "八下",
+    stem: "小芳在網路購物平台買了一件外套，收到商品三天後發現尺寸不合且材質不如預期。依我國《消費者保護法》規定，小芳原則上可於收到商品後幾日內，不附理由退貨解約？",
+    options: ["3 日內", "7 日內（七日鑑賞期／猶豫期）", "14 日內", "30 日內"],
+    answer: 1,
+    explanation: "《消保法》第 19 條規定，通訊交易（如網購）或訪問交易之消費者，得於收受商品後 7 日內退回商品或以書面通知解除契約，無須說明理由及負擔任何費用（部分例外商品除外）。"
+  },
+  {
+    id: "C022",
+    subject: "civics",
+    topic: "法律生活・紛爭解決",
+    level: "八下",
+    stem: "甲與乙發生輕微車禍，雙方都不想花費大量時間與金錢上法院打官司，於是共同前往鄉鎮市區公所的「調解委員會」協商賠償金額。若調解成立並經法院核定，其法律效力為何？",
+    options: ["完全沒有法律效力，雙方隨時可以反悔不算數", "與法院確定判決具有同一效力", "只具有道德勸說效果", "必須再重打一次刑事訴訟才有效"],
+    answer: 1,
+    explanation: "經鄉鎮市區調解委員會調解成立並送請法院核定後，該調解書與民事確定判決有同一效力，可作為強制執行的依據。"
+  },
+  {
+    id: "C023",
+    subject: "civics",
+    topic: "法律生活・勞動權益",
+    level: "八下",
+    stem: "國中畢業剛滿 16 歲的小傑利用暑假到飲料店打工。依照我國《勞動基準法》關於「童工」與勞工權益的規定，下列敘述何者正確？",
+    options: ["因為未滿 18 歲，雇主可以給付低於基本工資的薪水", "未滿 16 歲之受僱者為童工，16 歲以上未滿 18 歲者不得從事繁重及危險性工作，且皆受基本工資保障", "雇主可要求未成年工讀生每天工作 12 小時不給加班費", "工讀生不需要投保勞工保險與勞工職業災害保險"],
+    answer: 1,
+    explanation: "依《勞基法》，15 歲以上未滿 16 歲受僱從事工作者為童工；凡受僱勞工不論年齡與正職兼職，皆適用基本工資與職災保險保障，且不得使童工及青少年從事危險性或夜間工作。"
+  },
+  {
+    id: "C024",
+    subject: "civics",
+    topic: "經濟與全球化・基本經濟概念",
+    level: "九上",
+    stem: "週末下午，阿華有三個選擇：去打工可賺 600 元、在家讀書準備會考、或花 300 元看電影。最後阿華選擇了「去打工賺 600 元」。請問阿華做出這個選擇的「機會成本」為何？",
+    options: ["在家讀書的價值與看電影之間，他心目中價值較高的那一個（未選中的最佳替代方案）", "打工賺到的 600 元加上看電影的 300 元", "完全沒有任何機會成本", "0 元，因為他沒花錢"],
+    answer: 0,
+    explanation: "經濟學上的「機會成本」是指做選擇時，所放棄的所有替代方案中「價值最高的那一項」，並非所有放棄方案的總和。"
+  },
+  {
+    id: "C025",
+    subject: "civics",
+    topic: "經濟與全球化・基本經濟概念",
+    level: "九上",
+    stem: "在市場經濟中，生產者決定「生產什麼」、「如何生產」與「為誰生產」三個基本經濟問題時，最主要依賴下列哪一項機制進行資源配置？",
+    options: ["政府官員的抽籤決定", "價格機能（市場供需雙方互動決定的價格訊號）", "歷史傳統習俗的規定", "宗教領袖的指示"],
+    answer: 1,
+    explanation: "市場經濟透過「價格機能」（亞當・斯密所謂看不見的手）引導消費者與生產者決策，使資源流向最有效率的用途。"
+  },
+  {
+    id: "C026",
+    subject: "civics",
+    topic: "經濟與全球化・供需法則",
+    level: "九上",
+    stem: "某年夏季連續颱風侵襲台灣中南部蔬菜產區，導致葉菜類產量大減。在其他條件不變的情況下，市場上的蔬菜價格與交易量最可能出現何種變化？",
+    options: ["供給減少，均衡價格上漲、均衡交易量減少", "供給增加，均衡價格下跌、均衡交易量增加", "需求減少，均衡價格下跌、均衡交易量減少", "價格與交易量完全不變"],
+    answer: 0,
+    explanation: "颱風造成農作物減產，使「供給曲線向左移動」（供給減少），在需求不變下，市場均衡價格會上升，而均衡交易量減少。"
+  },
+  {
+    id: "C027",
+    subject: "civics",
+    topic: "經濟與全球化・需求法則",
+    level: "九上",
+    stem: "根據經濟學的「需求法則」，在其他條件不變的前提下，當某項商品的「價格上漲」時，消費者對該商品的「需求量」通常會如何變化？",
+    options: ["需求量增加", "需求量減少", "需求量維持不變", "供給量減少"],
+    answer: 1,
+    explanation: "需求法則指出商品價格與需求量呈「反向變動」關係：價格越高，消費者願意且能夠購買的數量越少（反之亦然）。"
+  },
+  {
+    id: "C028",
+    subject: "civics",
+    topic: "經濟與全球化・比較利益",
+    level: "九上",
+    stem: "甲國與乙國都生產電腦與稻米。甲國生產這兩項產品的絕對成本都比乙國低，但兩國仍透過國際貿易互通有無，各專精生產自己「機會成本較低」的產品再進行交換。這種國際分工所依據的經濟原理為何？",
+    options: ["機會成本均等法則", "比較利益法則", "供給過剩法則", "邊際效用遞減法則"],
+    answer: 1,
+    explanation: "李嘉圖提出的「比較利益法則」說明，即使一國在所有產品生產上都具有絕對優勢，只要兩國生產各產品的機會成本不同，各自專業生產機會成本較低的產品並進行貿易，雙方皆能獲利。"
+  },
+  {
+    id: "C029",
+    subject: "civics",
+    topic: "經濟與全球化・貨幣與金融",
+    level: "九上",
+    stem: "「貨幣」在現代經濟社會中扮演重要角色。當我們走進書店看到一本書標價「新台幣 350 元」時，這主要體現了貨幣的哪一項功能？",
+    options: ["交易媒介", "價值衡量（計價單位）", "價值儲藏", "清償債務"],
+    answer: 1,
+    explanation: "商品標價讓不同物品能以統一單位比較價值，屬於貨幣的「價值衡量（計價標準）」功能；用錢付款買書才是「交易媒介」。"
+  },
+  {
+    id: "C030",
+    subject: "civics",
+    topic: "經濟與全球化・貨幣與金融",
+    level: "九上",
+    stem: "若市場上發生嚴重的「通貨膨脹」（物價全面且持續上漲），貨幣的購買力將會產生何種變化？",
+    options: ["貨幣購買力上升，同樣的錢可以買到更多東西", "貨幣購買力下降，同樣的錢能買到的東西變少", "貨幣購買力完全不變", "所有勞工的實質薪資自動倍增"],
+    answer: 1,
+    explanation: "通貨膨脹代表物價水準持續上升，意味著每一單位貨幣能換取的商品與勞務減少，即貨幣購買力下降。"
+  },
+  {
+    id: "C031",
+    subject: "civics",
+    topic: "經濟與全球化・政府與財政",
+    level: "九上",
+    stem: "某工廠在製造過程中排放未經處理的廢水到河川，造成下游養殖漁業損失，但工廠本身並未將這筆環境汙染成本計入產品售價中。這種現象在經濟學上稱為什麼？",
+    options: ["外部利益（正外部性）", "外部成本（負外部性）", "比較利益", "自由財"],
+    answer: 1,
+    explanation: "經濟活動對未參與交易的第三者造成損害且未給予補償，稱為「外部成本（負外部性）」，這也是政府需要介入管制或課徵環保稅的原因。"
+  },
+  {
+    id: "C032",
+    subject: "civics",
+    topic: "經濟與全球化・政府與財政",
+    level: "九上",
+    stem: "政府的財政收入來源中，「租稅」佔最大宗。其中我國的「綜合所得稅」採行「累進稅率」（所得越高者，適用稅率越高）。政府採行累進稅率的主要目的為何？",
+    options: ["懲罰努力工作的人", "縮短貧富差距，達成社會所得重分配與量能課稅", "鼓勵民眾將資金全部移往海外", "降低政府整體稅收"],
+    answer: 1,
+    explanation: "累進稅率符合「量能課稅」原則，高所得者負擔較高比例稅負，政府再將稅收用於社會福利與公共建設，有助於縮減貧富差距。"
+  },
+  {
+    id: "C033",
+    subject: "civics",
+    topic: "經濟與全球化・公共財",
+    level: "九上",
+    stem: "經濟學中，像「國防安全」、「路燈照明」這類具有「無法排他性」（無法禁止未付費者使用）與「非敵對性」（一人使用不影響他人同時使用）的財貨，通常由政府提供。這類財貨稱為什麼？",
+    options: ["私有財", "公共財", "奢侈品", "自由財"],
+    answer: 1,
+    explanation: "公共財因具非排他性與共享性，容易出現「搭便車」心理，私人企業無利可圖而不願提供，故須由政府透過稅收來提供。"
+  },
+  {
+    id: "C034",
+    subject: "civics",
+    topic: "經濟與全球化・全球化",
+    level: "九下",
+    stem: "世界貿易組織（WTO）是規範全球多邊貿易的重要國際組織。各國加入 WTO 並遵循其規範，最主要的目標為何？",
+    options: ["提高各國進口關稅以保護本國所有產業", "降低關稅與非關稅貿易障礙，促進全球自由貿易與解決貿易爭端", "統一全世界所有國家的貨幣與語言", "禁止跨國企業在海外設廠"],
+    answer: 1,
+    explanation: "WTO 致力於推動貿易自由化、消除歧視性待遇，並提供會員國之間貿易爭端的仲裁機制。"
+  },
+  {
+    id: "C035",
+    subject: "civics",
+    topic: "經濟與全球化・全球化",
+    level: "九下",
+    stem: "在全球化時代，「公平貿易（Fair Trade）」運動日益受到重視，許多消費者願意購買標有公平貿易認證的咖啡與巧克力。公平貿易主要希望改善全球化下的哪項問題？",
+    options: ["跨國企業老闆獲利過少", "開發中國家基層農民與勞工遭盤商剝削、報酬過低與童工問題", "已開發國家關稅過高", "咖啡豆產量過多導致浪費"],
+    answer: 1,
+    explanation: "公平貿易倡導給予生產者（特別是開發中國家小農）合理收購價格、改善勞動條件與禁止童工，並推動環境永續耕作。"
+  },
+  {
+    id: "C036",
+    subject: "civics",
+    topic: "政治與民主・正義與福利",
+    level: "九下",
+    stem: "我國推動「全民健康保險」（健保）與「長期照顧 2.0」等社會政策，讓經濟弱勢或高齡失能者也能獲得基本醫療與照護。這些措施主要屬於社會安全制度中的哪一環？",
+    options: ["社會保險與社會福利／救助", "商業性人壽保險", "義務教育制度", "軍事徵兵制度"],
+    answer: 0,
+    explanation: "全民健保屬於「社會保險」（強制納保、風險分攤），長照與低收入戶補助則屬於「社會福利與社會救助」，共同構成社會安全網。"
+  },
+  {
+    id: "C037",
+    subject: "civics",
+    topic: "政治與民主・多元文化",
+    level: "七下",
+    stem: "台灣是一個多元族群社會，包含原住民族、閩南、客家、外省族群以及近年來台的新住民。政府設立「客家委員會」、「原住民族委員會」並推動母語教育，體現了何種文化政策理念？",
+    options: ["同化主義（要求少數族群放棄母語）", "多元文化主義（尊重差異、平等對待並積極保存各族群文化）", "文化隔離主義", "單一語言強制政策"],
+    answer: 1,
+    explanation: "多元文化主義主張不同族群文化皆有其獨特價值，國家應保障弱勢與少數族群保存發展自身語言文化的權利，促進共榮。"
+  },
+  {
+    id: "C038",
+    subject: "civics",
+    topic: "法律生活・智慧財產權",
+    level: "八下",
+    stem: "小強為了省錢，將同學買的正版電腦軟體光碟燒錄複製多份，並在網路拍賣平台上低價販售。小強的行為最可能侵害他人的哪項權利並觸犯法律？",
+    options: ["人格權", "著作權（智慧財產權）", "參政權", "勞動權"],
+    answer: 1,
+    explanation: "未經著作財產權人授權，擅自重製並公開散布（販賣）盜版軟體，屬於侵害《著作權法》之行為，須負民事賠償與刑事責任。"
+  },
+  {
+    id: "C039",
+    subject: "civics",
+    topic: "政治與民主・權力分立",
+    level: "八上",
+    stem: "民主憲政國家強調「分權制衡」以防止政府濫權。下列哪一組運作實例最符合「立法權制衡行政權」的精神？",
+    options: ["總統任命行政院院長", "立法院審查並刪減行政院編列的不合理預算案，並質詢部會首長", "司法院大法官宣布某條法律違憲", "選民在地方選舉中投票選出市長"],
+    answer: 1,
+    explanation: "立法院透過審查預算、審議法律及質詢官員來監督與制衡行政院施政，是典型的立法制衡行政。"
+  },
+  {
+    id: "C040",
+    subject: "civics",
+    topic: "政治與民主・司法獨立",
+    level: "八上",
+    stem: "我國《憲法》規定，法官須超出黨派以外，依據法律獨立審判，不受任何干涉。保障「司法獨立」最主要的目的是為了什麼？",
+    options: ["讓法官可以隨意更改法律條文", "確保法院審理案件時不受政治力、輿論或上級長官施壓，實現公平正義", "讓行政院長可以直接指揮法官判決", "減少法院審理案件的數量"],
+    answer: 1,
+    explanation: "司法獨立（審判獨立）是法治國家的核心，使法官能僅依事實與法律公正裁決，避免權貴或執政者干預司法。"
+  },
+  {
+    id: "C041",
+    subject: "civics",
+    topic: "經濟與全球化・勞動市場",
+    level: "九上",
+    stem: "小明原本在餐廳擔任廚師，因餐廳老闆決定歇業而離職，目前正積極投遞履歷尋找下一份廚師工作，期間暫時沒有收入。小明目前的失業狀態在經濟學上最可能屬於哪一類？",
+    options: ["摩擦性失業（轉職或尋職過程中的短期失業）", "因年滿 65 歲自願退休", "非勞動力人口", "完全退出勞動市場"],
+    answer: 0,
+    explanation: "有工作能力與工作意願，但因轉換工作或資訊媒合需要時間而產生的短期失業稱為「摩擦性失業」；失業人口仍計入「勞動力」。"
+  },
+  {
+    id: "C042",
+    subject: "civics",
+    topic: "經濟與全球化・理財與投資",
+    level: "九上",
+    stem: "投資理財常說「不要把雞蛋放在同一個籃子裡」，這句俗諺主要提醒投資人在進行資產配置時，應重視哪項理財原則？",
+    options: ["追求短期最高風險的單一標的", "分散投資風險，避免單一市場或商品暴跌造成重大虧損", "將所有資金全部借錢投資股票", "完全不要進行任何儲蓄"],
+    answer: 1,
+    explanation: "分散投資於不同性質的資產（如定存、債券、基金、股票）可降低非系統性風險，兼顧報酬與安全性。"
+  },
+  {
+    id: "C043",
+    subject: "civics",
+    topic: "個人與社會・家庭型態",
+    level: "七上",
+    stem: "隨著社會變遷，台灣近年來「核心家庭」（父母與未婚子女）與「單親家庭」、「頂客族」（雙薪無子女）比例增加，而傳統三代同堂的「折衷／大家庭」比例下降。此變化對家庭功能產生何種影響？",
+    options: ["家庭的生育與養育照顧功能完全由工廠取代", "家庭規模縮小，長輩照顧與幼兒托育更需要政府與社區支持系統介入", "家庭成員之間的感情必定完全消失", "法律不再承認核心家庭的繼承權"],
+    answer: 1,
+    explanation: "核心家庭與雙薪家庭普及，使傳統家庭內部互助照顧人力減少，因此托育機構、長照服務與友善育兒政策變得格外重要。"
+  },
+  {
+    id: "C044",
+    subject: "civics",
+    topic: "法律生活・隱私與網路安全",
+    level: "八下",
+    stem: "阿凱與同學發生口角後，竟在公開的社群網站貼出該同學的真實姓名、住址、電話與醜化照片，號召網友進行言語攻擊。阿凱的行為可能觸犯下列哪一項法律規定？",
+    options: ["僅違反校規，完全不涉及任何國家法律", "侵害他人隱私權、名譽權，並可能違反《個人資料保護法》與《刑法》公然侮辱／誹謗罪", "屬於言論自由的絕對保障範圍", "僅構成行政交通違規"],
+    answer: 1,
+    explanation: "言論自由並非漫無邊際，網路肉搜公開個資與惡意謾罵已侵害他人名譽權與隱私權，同時可能觸犯《個資法》與《刑法》妨害名譽罪章。"
+  },
+  {
+    id: "C045",
+    subject: "civics",
+    topic: "政治與民主・環境永續",
+    level: "九下",
+    stem: "聯合國提出「2030 永續發展目標（SDGs）」，強調經濟成長、社會進步與環境保護三大面向的平衡。下列哪一項政策最符合 SDGs「永續城鄉與氣候行動」的精神？",
+    options: ["大量興建燃煤火力發電廠並取消大眾運輸補助", "推動再生能源（如太陽能、風電）、建置綠色大眾運輸網並落實資源循環回收", "將所有公園綠地改建為高耗能工業區", "鼓勵民眾全面改開高油耗大型汽車"],
+    answer: 1,
+    explanation: "永續發展強調「滿足當代需求的同時，不損及後代子孫滿足其需求的能力」，發展綠能、減碳交通與循環經濟皆符合 SDGs 目標。"
+  },
+  {
+    id: "C046",
+    subject: "civics",
+    topic: "法律生活・憲法訴訟",
+    level: "八上",
+    stem: "當民眾認為法院確定終局裁判所適用的法律「牴觸憲法」，在窮盡審級救濟途徑後，可以向哪一個憲政機關聲請法規範憲法審查（釋憲）？",
+    options: ["立法院", "監察院", "司法院憲法法庭（大法官）", "行政院法務部"],
+    answer: 2,
+    explanation: "依《憲法訴訟法》，司法院大法官組成「憲法法庭」，負責審理法規範憲法審查及裁判憲法審查案件，扮演《憲法》守護者角色。"
+  },
+  {
+    id: "C047",
+    subject: "civics",
+    topic: "經濟與全球化・國際貿易",
+    level: "九下",
+    stem: "匯率變動會直接影響一國的進出口貿易。若新台幣對美元「升值」（例如從 1 美元兌 32 元新台幣變為 1 美元兌 29 元新台幣），對台灣的出口商與出國旅遊民眾各有何影響？",
+    options: ["有利於台灣商品出口，不利於國人出國旅遊", "不利於台灣商品出口（外國買家覺得變貴），但有利於國人出國旅遊與進口外國商品", "對出口商與進口商都完全沒有影響", "美國商品進口到台灣會變得更貴"],
+    answer: 1,
+    explanation: "新台幣升值代表台幣變值錢：國人換外幣出國或進口國外商品變便宜（有利進口與出國）；但台灣出口商品換算成美元變貴，削弱價格競爭力（不利出口）。"
+  },
+  {
+    id: "C048",
+    subject: "civics",
+    topic: "政治與民主・資訊公開",
+    level: "八上",
+    stem: "我國制定《政府資訊公開法》，規定政府機關的施政計畫、預算決算、會議紀錄等資訊原則上應主動公開。政府推動資訊公開最主要的民主意義為何？",
+    options: ["增加政府印刷紙張的支出", "落實「開放政府」，保障人民「知的權利」，利於公民監督政府施政", "讓外國競爭企業更容易取得商業機密", "取代立法院的立法權"],
+    answer: 1,
+    explanation: "資訊公開是民主問責的基礎，人民唯有充分了解政府決策與預算流向，才能有效參與公共事務並監督公權力。"
+  },
+  {
+    id: "C049",
+    subject: "civics",
+    topic: "法律生活・財產繼承",
+    level: "八下",
+    stem: "依我國現行《民法》繼承編規定，繼承人原則上採行「概括繼承有限責任」（俗稱限定繼承）。這項規定對繼承人最重要的保障為何？",
+    options: ["繼承人只要繼承財產，就必須用自己原本的存款償還被繼承人所有的龐大債務", "繼承人僅須以「因繼承所得的遺產」為限，負清償被繼承人債務之責，不會背負無止盡的父債", "被繼承人的所有銀行存款一律充公", "只有長子可以繼承遺產，女兒無權繼承"],
+    answer: 1,
+    explanation: "我國《民法》已全面改採「概括繼承有限責任」，避免繼承人因不知情而背負龐大「父債子還」壓力；且男女繼承權平等。"
+  },
+  {
+    id: "C050",
+    subject: "civics",
+    topic: "個人與社會・公民不服從",
+    level: "九下",
+    stem: "在民主法治國家，當人民認為某項法律或政府政策嚴重違背正義，且透過體制內管道仍無法改變時，偶爾會採取公開、非暴力且願意承擔法律後果的方式進行抗議，以喚起社會關注。這種行動在政治學上稱為什麼？",
+    options: ["武裝政變", "公民不服從（Civil Disobedience）", "秘密賄選", "司法獨立"],
+    answer: 1,
+    explanation: "公民不服從是指公民基於良知與公共正義，以公開、和平非暴力的方式故意違反特定不義法規，並甘願接受法律制裁，藉此促使社會與政府檢討修法。"
+  }
+];
+
+
+(() => {
+  "use strict";
+
+  const STORAGE_KEYS = {
+    WRONG: "cap_social_wrong_ids_v1",
+    STATS: "cap_social_stats_v1",
+    THEME: "cap_social_theme_v1",
+  };
+
+  const SUBJECT_LABELS = {
+    history: "歷史",
+    geography: "地理",
+    civics: "公民",
+  };
+
+  const LETTERS = ["A", "B", "C", "D"];
+
+  // Combine question banks
+  const ALL_QUESTIONS = [
+    ...(window.QUESTION_BANK_HISTORY || []),
+    ...(window.QUESTION_BANK_GEOGRAPHY || []),
+    ...(window.QUESTION_BANK_CIVICS || []),
+  ];
+
+  const QUESTION_MAP = new Map(ALL_QUESTIONS.map((q) => [q.id, q]));
+
+  // Application State
+  const state = {
+    setup: {
+      subject: "all",
+      topic: "all",
+      mode: "practice", // 'practice' | 'exam'
+      count: "20",
+    },
+    quiz: {
+      active: false,
+      isMockExam: false,
+      mode: "practice",
+      questions: [], // cloned with possibly shuffled options: { ...q, displayOptions, correctIndex }
+      answers: {}, // index -> selected option index
+      flagged: new Set(),
+      currentIndex: 0,
+      startTime: 0,
+      timerSeconds: 0,
+      timerId: null,
+    },
+    lastResult: null,
+    wrongSubjectFilter: "all",
+  };
+
+  // DOM Elements
+  const $ = (id) => document.getElementById(id);
+  const views = {
+    home: $("view-home"),
+    quiz: $("view-quiz"),
+    result: $("view-result"),
+    wrong: $("view-wrong"),
+    stats: $("view-stats"),
+  };
+
+  // Storage Helpers
+  function loadWrongIds() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.WRONG);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveWrongIds(ids) {
+    localStorage.setItem(STORAGE_KEYS.WRONG, JSON.stringify([...new Set(ids)]));
+    updateWrongBadge();
+  }
+
+  function addWrongId(id) {
+    const ids = loadWrongIds();
+    if (!ids.includes(id)) {
+      ids.push(id);
+      saveWrongIds(ids);
+    }
+  }
+
+  function removeWrongId(id) {
+    const ids = loadWrongIds().filter((x) => x !== id);
+    saveWrongIds(ids);
+  }
+
+  function loadStats() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.STATS);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return {
+      bySubject: {
+        history: { total: 0, correct: 0 },
+        geography: { total: 0, correct: 0 },
+        civics: { total: 0, correct: 0 },
+      },
+      logs: [],
+    };
+  }
+
+  function saveStats(stats) {
+    localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(stats));
+  }
+
+  // Utility
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function formatDuration(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function estimateCapGrade(rate) {
+    if (rate >= 0.94) return { grade: "精熟 A++", note: "表現頂尖！已具備會考滿級分實力。" };
+    if (rate >= 0.89) return { grade: "精熟 A+", note: "距離 A++ 僅一步之遙，多留意跨科素養與細節。" };
+    if (rate >= 0.83) return { grade: "精熟 A", note: "達到精熟門檻！建議針對錯題本單元加強穩固。" };
+    if (rate >= 0.72) return { grade: "基礎 B++", note: "基礎穩固，距離精熟 A 只差幾題，衝刺錯題很有機會進階！" };
+    if (rate >= 0.58) return { grade: "基礎 B+", note: "觀念大致掌握，建議依各科弱項單元分科複習。" };
+    if (rate >= 0.40) return { grade: "基礎 B", note: "已達基本門檻，建議多做即時練習並熟讀詳解。" };
+    return { grade: "待加強 C", note: "別灰心！先從單科 10 題即時練習開始，逐題看懂解析。" };
+  }
+
+  // Navigation
+  function switchView(viewName) {
+    Object.entries(views).forEach(([k, el]) => {
+      el.classList.toggle("active", k === viewName);
+    });
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.view === viewName);
+    });
+
+    if (viewName === "wrong") renderWrongBank();
+    if (viewName === "stats") renderStats();
+  }
+
+  function updateWrongBadge() {
+    $("wrongCountBadge").textContent = String(loadWrongIds().length);
+  }
+
+  // Initialize Home Counts & Topic Selector
+  function initHome() {
+    const counts = { history: 0, geography: 0, civics: 0 };
+    ALL_QUESTIONS.forEach((q) => {
+      if (counts[q.subject] !== undefined) counts[q.subject]++;
+    });
+
+    $("totalQuestionsCount").textContent = String(ALL_QUESTIONS.length);
+    $("countHistory").textContent = String(counts.history);
+    $("countGeo").textContent = String(counts.geography);
+    $("countCivics").textContent = String(counts.civics);
+
+    populateTopicSelect();
+    updateWrongBadge();
+  }
+
+  function populateTopicSelect() {
+    const subj = state.setup.subject;
+    const select = $("topicSelect");
+    const topics = new Set();
+    ALL_QUESTIONS.forEach((q) => {
+      if (subj === "all" || q.subject === subj) {
+        topics.add(q.topic);
+      }
+    });
+
+    select.innerHTML = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.textContent = "全部單元";
+    select.appendChild(allOpt);
+
+    [...topics].forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      select.appendChild(opt);
+    });
+
+    state.setup.topic = "all";
+  }
+
+  // Prepare Quiz Questions
+  function buildQuizQuestions(pool, shuffleQ, shuffleOpts) {
+    const selected = shuffleQ ? shuffleArray(pool) : [...pool];
+    return selected.map((q) => {
+      if (!shuffleOpts) {
+        return {
+          ...q,
+          displayOptions: [...q.options],
+          correctIndex: q.answer,
+        };
+      }
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        ...q,
+        displayOptions: shuffled.map((o) => o.text),
+        correctIndex: shuffled.findIndex((o) => o.isCorrect),
+      };
+    });
+  }
+
+  function startQuiz({ questions, mode, isMockExam = false, timeLimitSec = 0 }) {
+    if (questions.length === 0) {
+      alert("目前篩選條件下沒有題目，請調整科目或單元。");
+      return;
+    }
+
+    stopTimer();
+    state.quiz = {
+      active: true,
+      isMockExam,
+      mode,
+      questions,
+      answers: {},
+      flagged: new Set(),
+      currentIndex: 0,
+      startTime: Date.now(),
+      timerSeconds: timeLimitSec,
+      timerId: null,
+    };
+
+    $("quizModeBadge").textContent = isMockExam
+      ? "模擬會考"
+      : mode === "practice"
+      ? "即時練習"
+      : "測驗模式";
+
+    if (timeLimitSec > 0) {
+      $("examTimerBox").classList.remove("hidden");
+      $("examTimerDisplay").textContent = formatDuration(timeLimitSec);
+      state.quiz.timerId = setInterval(() => {
+        state.quiz.timerSeconds--;
+        $("examTimerDisplay").textContent = formatDuration(Math.max(0, state.quiz.timerSeconds));
+        if (state.quiz.timerSeconds <= 0) {
+          stopTimer();
+          alert("測驗時間到，系統將自動交卷！");
+          finishQuiz();
+        }
+      }, 1000);
+    } else {
+      $("examTimerBox").classList.add("hidden");
+    }
+
+    switchView("quiz");
+    renderCurrentQuestion();
+    renderNavigatorGrid();
+  }
+
+  function stopTimer() {
+    if (state.quiz.timerId) {
+      clearInterval(state.quiz.timerId);
+      state.quiz.timerId = null;
+    }
+  }
+
+  // Render Current Question
+  function renderCurrentQuestion() {
+    const qz = state.quiz;
+    const q = qz.questions[qz.currentIndex];
+    const total = qz.questions.length;
+    const userAns = qz.answers[qz.currentIndex];
+    const isAnswered = userAns !== undefined;
+
+    $("quizProgressText").textContent = `第 ${qz.currentIndex + 1} / ${total} 題`;
+    $("quizProgressBar").style.width = `${((qz.currentIndex + 1) / total) * 100}%`;
+
+    const subjTag = $("qSubjectTag");
+    subjTag.textContent = SUBJECT_LABELS[q.subject] || q.subject;
+    subjTag.className = `tag tag-${q.subject}`;
+    $("qTopicTag").textContent = q.topic;
+    $("qLevelTag").textContent = q.level;
+    $("qStemText").textContent = `${qz.currentIndex + 1}. ${q.stem}`;
+
+    const flagBtn = $("flagQuestionBtn");
+    const isFlagged = qz.flagged.has(qz.currentIndex);
+    flagBtn.textContent = isFlagged ? "🚩 已標記" : "🚩 標記此題";
+    flagBtn.classList.toggle("active", isFlagged);
+
+    const optContainer = $("optionsContainer");
+    optContainer.innerHTML = "";
+
+    q.displayOptions.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+
+      if (qz.mode === "practice" && isAnswered) {
+        btn.disabled = true;
+        if (idx === q.correctIndex) btn.classList.add("correct");
+        else if (idx === userAns) btn.classList.add("wrong");
+      } else if (isAnswered && idx === userAns) {
+        btn.classList.add("selected");
+      }
+
+      const letterSpan = document.createElement("span");
+      letterSpan.className = "option-letter";
+      letterSpan.textContent = LETTERS[idx];
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = optText;
+
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+
+      btn.addEventListener("click", () => selectOption(idx));
+      optContainer.appendChild(btn);
+    });
+
+    const expBox = $("explanationBox");
+    if (qz.mode === "practice" && isAnswered) {
+      expBox.classList.remove("hidden");
+      const isRight = userAns === q.correctIndex;
+      const badge = $("expResultBadge");
+      badge.textContent = isRight ? "答對了！" : `答錯了（正確答案：${LETTERS[q.correctIndex]}）`;
+      badge.className = `exp-badge ${isRight ? "ok" : "no"}`;
+      $("expText").textContent = q.explanation;
+    } else {
+      expBox.classList.add("hidden");
+    }
+
+    $("prevQuestionBtn").disabled = qz.currentIndex === 0;
+    $("nextQuestionBtn").textContent = qz.currentIndex === total - 1 ? "完成並交卷 ✓" : "下一題 →";
+
+    renderNavigatorGrid();
+  }
+
+  function selectOption(optIdx) {
+    const qz = state.quiz;
+    if (qz.mode === "practice" && qz.answers[qz.currentIndex] !== undefined) {
+      return;
+    }
+    qz.answers[qz.currentIndex] = optIdx;
+    renderCurrentQuestion();
+  }
+
+  function renderNavigatorGrid() {
+    const qz = state.quiz;
+    const grid = $("questionNavGrid");
+    grid.innerHTML = "";
+
+    qz.questions.forEach((q, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "q-grid-btn";
+      btn.textContent = String(idx + 1);
+
+      if (idx === qz.currentIndex) btn.classList.add("current");
+      if (qz.flagged.has(idx)) btn.classList.add("flagged");
+
+      const ans = qz.answers[idx];
+      if (ans !== undefined) {
+        if (qz.mode === "practice") {
+          btn.classList.add(ans === q.correctIndex ? "correct-dot" : "wrong-dot");
+        } else {
+          btn.classList.add("answered");
+        }
+      }
+
+      btn.addEventListener("click", () => {
+        qz.currentIndex = idx;
+        renderCurrentQuestion();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  // Finish Quiz & Calculate Results
+  function finishQuiz() {
+    const qz = state.quiz;
+    if (!qz.active) return;
+
+    const unanswered = qz.questions.length - Object.keys(qz.answers).length;
+    if (qz.timerSeconds > 0 && unanswered > 0) {
+      const ok = confirm(`還有 ${unanswered} 題尚未作答，確定要現在交卷嗎？`);
+      if (!ok) return;
+    }
+
+    stopTimer();
+    qz.active = false;
+    const elapsedSec = Math.max(1, Math.round((Date.now() - qz.startTime) / 1000));
+
+    let correctCount = 0;
+    const breakdown = {
+      history: { total: 0, correct: 0 },
+      geography: { total: 0, correct: 0 },
+      civics: { total: 0, correct: 0 },
+    };
+
+    const items = qz.questions.map((q, idx) => {
+      const userAns = qz.answers[idx];
+      const isCorrect = userAns === q.correctIndex;
+      if (isCorrect) correctCount++;
+      else addWrongId(q.id);
+
+      if (breakdown[q.subject]) {
+        breakdown[q.subject].total++;
+        if (isCorrect) breakdown[q.subject].correct++;
+      }
+
+      return { q, userAns, isCorrect };
+    });
+
+    // Save to stats
+    const stats = loadStats();
+    Object.keys(breakdown).forEach((subj) => {
+      stats.bySubject[subj].total += breakdown[subj].total;
+      stats.bySubject[subj].correct += breakdown[subj].correct;
+    });
+    stats.logs.unshift({
+      date: new Date().toLocaleString("zh-TW", { hour12: false }),
+      title: qz.isMockExam ? "模擬會考（54題）" : qz.mode === "practice" ? "即時練習" : "測驗模式",
+      total: qz.questions.length,
+      correct: correctCount,
+      elapsedSec,
+    });
+    stats.logs = stats.logs.slice(0, 20);
+    saveStats(stats);
+
+    state.lastResult = {
+      total: qz.questions.length,
+      correct: correctCount,
+      elapsedSec,
+      isMockExam: qz.isMockExam,
+      breakdown,
+      items,
+    };
+
+    renderResult("all");
+    switchView("result");
+  }
+
+  function renderResult(filter = "all") {
+    const res = state.lastResult;
+    if (!res) return;
+
+    const rate = res.total > 0 ? res.correct / res.total : 0;
+    const pct = Math.round(rate * 100);
+
+    $("resultTitle").textContent = res.isMockExam ? "模擬會考成績單" : "本次練習成績";
+    $("resultSubtitle").textContent = `共 ${res.total} 題・作答耗時 ${formatDuration(res.elapsedSec)}`;
+    $("resultScorePercent").textContent = `${pct}%`;
+    $("resultScoreFraction").textContent = `${res.correct} / ${res.total} 題`;
+
+    const capBanner = $("capGradeBanner");
+    if (res.isMockExam || res.total >= 30) {
+      const cap = estimateCapGrade(rate);
+      capBanner.classList.remove("hidden");
+      $("capGradeText").textContent = cap.grade;
+      $("capGradeNote").textContent = cap.note;
+    } else {
+      capBanner.classList.add("hidden");
+    }
+
+    const bdContainer = $("subjectBreakdown");
+    bdContainer.innerHTML = "";
+    Object.entries(res.breakdown).forEach(([subj, data]) => {
+      if (data.total === 0) return;
+      const div = document.createElement("div");
+      div.className = "breakdown-item";
+      const sPct = Math.round((data.correct / data.total) * 100);
+      div.innerHTML = `<h4>${SUBJECT_LABELS[subj]}</h4><div><strong>${data.correct} / ${data.total}</strong> 題（${sPct}%）</div>`;
+      bdContainer.appendChild(div);
+    });
+
+    const wrongItems = res.items.filter((x) => !x.isCorrect);
+    $("retryWrongFromResultBtn").disabled = wrongItems.length === 0;
+    $("retryWrongFromResultBtn").textContent =
+      wrongItems.length > 0 ? `錯題立即重練（${wrongItems.length} 題）` : "全部答對，無錯題！";
+
+    const list = $("reviewListContainer");
+    list.innerHTML = "";
+    const filtered = filter === "wrong" ? wrongItems : res.items;
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state">太棒了！沒有答錯的題目。</div>`;
+      return;
+    }
+
+    filtered.forEach((item, i) => {
+      const { q, userAns, isCorrect } = item;
+      const card = document.createElement("div");
+      card.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+      const tags = document.createElement("div");
+      tags.className = "question-tags";
+      tags.innerHTML = `<span class="tag tag-${q.subject}">${SUBJECT_LABELS[q.subject]}</span><span class="tag">${q.topic}</span>`;
+
+      const qText = document.createElement("div");
+      qText.className = "review-q";
+      qText.textContent = `${i + 1}. ${q.stem}`;
+
+      const ansRow = document.createElement("div");
+      ansRow.className = "review-ans-row";
+      const userLabel =
+        userAns !== undefined ? `${LETTERS[userAns]}. ${q.displayOptions[userAns]}` : "未作答";
+      const correctLabel = `${LETTERS[q.correctIndex]}. ${q.displayOptions[q.correctIndex]}`;
+      ansRow.textContent = `你的答案：${userLabel} ｜ 正確答案：${correctLabel}`;
+
+      const exp = document.createElement("div");
+      exp.className = "review-exp";
+      exp.textContent = `解析：${q.explanation}`;
+
+      card.appendChild(tags);
+      card.appendChild(qText);
+      card.appendChild(ansRow);
+      card.appendChild(exp);
+      list.appendChild(card);
+    });
+  }
+
+  // Wrong Bank View
+  function renderWrongBank() {
+    const wrongIds = loadWrongIds();
+    const container = $("wrongListContainer");
+    container.innerHTML = "";
+
+    const filteredIds = wrongIds.filter((id) => {
+      const q = QUESTION_MAP.get(id);
+      if (!q) return false;
+      return state.wrongSubjectFilter === "all" || q.subject === state.wrongSubjectFilter;
+    });
+
+    $("practiceAllWrongBtn").disabled = filteredIds.length === 0;
+
+    if (filteredIds.length === 0) {
+      container.innerHTML = `<div class="empty-state">目前沒有錯題紀錄，繼續保持！</div>`;
+      return;
+    }
+
+    filteredIds.forEach((id, idx) => {
+      const q = QUESTION_MAP.get(id);
+      const item = document.createElement("div");
+      item.className = "review-item is-wrong";
+
+      const topRow = document.createElement("div");
+      topRow.style.display = "flex";
+      topRow.style.justifyContent = "space-between";
+      topRow.style.alignItems = "center";
+
+      const tags = document.createElement("div");
+      tags.className = "question-tags";
+      tags.style.marginBottom = "0";
+      tags.innerHTML = `<span class="tag tag-${q.subject}">${SUBJECT_LABELS[q.subject]}</span><span class="tag">${q.topic}</span>`;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.className = "btn btn-sm btn-outline";
+      removeBtn.textContent = "已學會，移除";
+      removeBtn.addEventListener("click", () => {
+        removeWrongId(q.id);
+        renderWrongBank();
+      });
+
+      topRow.appendChild(tags);
+      topRow.appendChild(removeBtn);
+
+      const qStem = document.createElement("div");
+      qStem.className = "review-q";
+      qStem.textContent = `${idx + 1}. ${q.stem}`;
+
+      const ans = document.createElement("div");
+      ans.className = "review-ans-row";
+      ans.textContent = `正確答案：${LETTERS[q.answer]}. ${q.options[q.answer]}`;
+
+      const exp = document.createElement("div");
+      exp.className = "review-exp";
+      exp.textContent = `解析：${q.explanation}`;
+
+      item.appendChild(topRow);
+      item.appendChild(qStem);
+      item.appendChild(ans);
+      item.appendChild(exp);
+      container.appendChild(item);
+    });
+  }
+
+  // Stats View
+  function renderStats() {
+    const stats = loadStats();
+    const grid = $("statsOverviewGrid");
+    grid.innerHTML = "";
+
+    let totalAll = 0;
+    let correctAll = 0;
+    Object.values(stats.bySubject).forEach((s) => {
+      totalAll += s.total;
+      correctAll += s.correct;
+    });
+
+    const overallPct = totalAll > 0 ? Math.round((correctAll / totalAll) * 100) : 0;
+    const summaryCards = [
+      { label: "累積作答總題數", val: `${totalAll} 題`, sub: `總答對率 ${overallPct}%` },
+      ...Object.entries(stats.bySubject).map(([subj, d]) => ({
+        label: `${SUBJECT_LABELS[subj]}科累積`,
+        val: d.total > 0 ? `${Math.round((d.correct / d.total) * 100)}%` : "尚無紀錄",
+        sub: `答對 ${d.correct} / ${d.total} 題`,
+      })),
+    ];
+
+    summaryCards.forEach((c) => {
+      const div = document.createElement("div");
+      div.className = "stat-card";
+      div.innerHTML = `<div class="muted">${c.label}</div><div class="stat-val">${c.val}</div><div class="muted">${c.sub}</div>`;
+      grid.appendChild(div);
+    });
+
+    const logBox = $("historyLogContainer");
+    logBox.innerHTML = "";
+    if (stats.logs.length === 0) {
+      logBox.innerHTML = `<div class="empty-state">尚未有測驗紀錄，快去首頁開始第一輪練習吧！</div>`;
+      return;
+    }
+
+    stats.logs.forEach((log) => {
+      const row = document.createElement("div");
+      row.className = "review-item";
+      const pct = Math.round((log.correct / log.total) * 100);
+      row.textContent = `[${log.date}] ${log.title} — 答對 ${log.correct} / ${log.total} 題（${pct}%），耗時 ${formatDuration(log.elapsedSec)}`;
+      logBox.appendChild(row);
+    });
+  }
+
+  // Event Bindings
+  function bindEvents() {
+    $("navHomeBtn").addEventListener("click", () => switchView("home"));
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // Theme
+    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+    if (savedTheme === "dark") document.body.classList.add("dark");
+    $("themeToggleBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem(STORAGE_KEYS.THEME, document.body.classList.contains("dark") ? "dark" : "light");
+    });
+
+    // Setup Pills
+    $("subjectFilterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-select");
+      if (!btn) return;
+      document.querySelectorAll("#subjectFilterGroup .pill-select").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.setup.subject = btn.dataset.subject;
+      populateTopicSelect();
+    });
+
+    $("topicSelect").addEventListener("change", (e) => {
+      state.setup.topic = e.target.value;
+    });
+
+    $("modeFilterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-select");
+      if (!btn) return;
+      document.querySelectorAll("#modeFilterGroup .pill-select").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.setup.mode = btn.dataset.mode;
+    });
+
+    $("countFilterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-select");
+      if (!btn) return;
+      document.querySelectorAll("#countFilterGroup .pill-select").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.setup.count = btn.dataset.count;
+    });
+
+    // Start Custom Practice
+    $("startCustomPracticeBtn").addEventListener("click", () => {
+      const shuffleQ = $("shuffleQuestionsCheck").checked;
+      const shuffleOpts = $("shuffleOptionsCheck").checked;
+      let pool = ALL_QUESTIONS.filter((q) => {
+        const matchSubj = state.setup.subject === "all" || q.subject === state.setup.subject;
+        const matchTopic = state.setup.topic === "all" || q.topic === state.setup.topic;
+        return matchSubj && matchTopic;
+      });
+
+      const prepared = buildQuizQuestions(pool, shuffleQ, shuffleOpts);
+      const limit = state.setup.count === "all" ? prepared.length : Number(state.setup.count);
+      startQuiz({
+        questions: prepared.slice(0, limit),
+        mode: state.setup.mode,
+        isMockExam: false,
+      });
+    });
+
+    // Quick 10
+    $("startQuick10Btn").addEventListener("click", () => {
+      const prepared = buildQuizQuestions(ALL_QUESTIONS, true, true).slice(0, 10);
+      startQuiz({ questions: prepared, mode: "practice", isMockExam: false });
+    });
+
+    // Mock Exam 54 Q / 70 min (18 History + 18 Geo + 18 Civics if available)
+    $("startMockExamBtn").addEventListener("click", () => {
+      const h = shuffleArray(ALL_QUESTIONS.filter((q) => q.subject === "history")).slice(0, 18);
+      const g = shuffleArray(ALL_QUESTIONS.filter((q) => q.subject === "geography")).slice(0, 18);
+      const c = shuffleArray(ALL_QUESTIONS.filter((q) => q.subject === "civics")).slice(0, 18);
+      const combined = buildQuizQuestions([...h, ...g, ...c], false, true);
+      startQuiz({
+        questions: combined,
+        mode: "exam",
+        isMockExam: true,
+        timeLimitSec: 70 * 60,
+      });
+    });
+
+    // Quiz Controls
+    $("prevQuestionBtn").addEventListener("click", () => {
+      if (state.quiz.currentIndex > 0) {
+        state.quiz.currentIndex--;
+        renderCurrentQuestion();
+      }
+    });
+
+    $("nextQuestionBtn").addEventListener("click", () => {
+      if (state.quiz.currentIndex < state.quiz.questions.length - 1) {
+        state.quiz.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    $("flagQuestionBtn").addEventListener("click", () => {
+      const idx = state.quiz.currentIndex;
+      if (state.quiz.flagged.has(idx)) state.quiz.flagged.delete(idx);
+      else state.quiz.flagged.add(idx);
+      renderCurrentQuestion();
+    });
+
+    $("finishQuizBtn").addEventListener("click", finishQuiz);
+
+    // Result Controls
+    $("reviewFilterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-select");
+      if (!btn) return;
+      document.querySelectorAll("#reviewFilterGroup .pill-select").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderResult(btn.dataset.review);
+    });
+
+    $("retryWrongFromResultBtn").addEventListener("click", () => {
+      if (!state.lastResult) return;
+      const wrongQs = state.lastResult.items.filter((x) => !x.isCorrect).map((x) => QUESTION_MAP.get(x.q.id)).filter(Boolean);
+      const prepared = buildQuizQuestions(wrongQs, true, false);
+      startQuiz({ questions: prepared, mode: "practice", isMockExam: false });
+    });
+
+    $("backToHomeFromResultBtn").addEventListener("click", () => switchView("home"));
+
+    // Wrong Bank Controls
+    $("wrongSubjectFilter").addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-select");
+      if (!btn) return;
+      document.querySelectorAll("#wrongSubjectFilter .pill-select").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.wrongSubjectFilter = btn.dataset.subject;
+      renderWrongBank();
+    });
+
+    $("practiceAllWrongBtn").addEventListener("click", () => {
+      const ids = loadWrongIds();
+      const pool = ids
+        .map((id) => QUESTION_MAP.get(id))
+        .filter((q) => q && (state.wrongSubjectFilter === "all" || q.subject === state.wrongSubjectFilter));
+      const prepared = buildQuizQuestions(pool, true, true);
+      startQuiz({ questions: prepared, mode: "practice", isMockExam: false });
+    });
+
+    $("clearAllWrongBtn").addEventListener("click", () => {
+      if (confirm("確定要清空所有錯題紀錄嗎？")) {
+        saveWrongIds([]);
+        renderWrongBank();
+      }
+    });
+
+    $("resetStatsBtn").addEventListener("click", () => {
+      if (confirm("確定要清除所有學習統計與測驗紀錄嗎？")) {
+        localStorage.removeItem(STORAGE_KEYS.STATS);
+        renderStats();
+      }
+    });
+
+    // Keyboard Shortcuts during Quiz
+    document.addEventListener("keydown", (e) => {
+      if (!state.quiz.active || !views.quiz.classList.contains("active")) return;
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        selectOption(Number(e.key) - 1);
+      } else if (e.key === "ArrowLeft" && state.quiz.currentIndex > 0) {
+        state.quiz.currentIndex--;
+        renderCurrentQuestion();
+      } else if (e.key === "ArrowRight") {
+        if (state.quiz.currentIndex < state.quiz.questions.length - 1) {
+          state.quiz.currentIndex++;
+          renderCurrentQuestion();
+        }
+      }
+    });
+  }
+
+  // Boot
+  initHome();
+  bindEvents();
+})();
+
+  </script>
 </body>
 </html>
